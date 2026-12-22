@@ -1,0 +1,46 @@
+name: Build & Deploy to Hostinger
+
+# Rebuilds the Eleventy site and uploads _site/ to Hostinger whenever main changes,
+# including reviews published through Decap CMS (/admin), which commit to main.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'audit-responsive.js'
+      - 'serve.js'
+      - 'hostinger-cli.js'
+  workflow_dispatch: # allows a manual "Run workflow" from the Actions tab
+
+# Never run two deploys at once; a newer push waits for the running deploy to finish.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - name: Upload to Hostinger
+        run: node deploy.js
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}

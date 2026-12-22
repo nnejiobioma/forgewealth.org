@@ -26,7 +26,8 @@ function loadEnv() {
 }
 
 const env = loadEnv();
-const TOKEN = env.HOSTINGER_API_TOKEN;
+// Token comes from .env locally, or from the environment in CI (GitHub Actions secret)
+const TOKEN = env.HOSTINGER_API_TOKEN || process.env.HOSTINGER_API_TOKEN;
 const USERNAME = 'u815431668';
 const DOMAIN = 'forgewealth.org';
 
@@ -118,6 +119,10 @@ function uploadTusFile(uploadBaseUrl, authKey, restAuthKey, relativePath, localF
 }
 
 async function deploy() {
+  if (!TOKEN) {
+    throw new Error('HOSTINGER_API_TOKEN is not set. Add it to .env (local) or the repository secrets (GitHub Actions).');
+  }
+
   console.log(`[1] Requesting file upload credentials for ${DOMAIN} (username: ${USERNAME})...`);
   const creds = await apiRequest('POST', '/api/hosting/v1/files/upload-urls', {
     username: USERNAME,
@@ -156,6 +161,7 @@ async function deploy() {
 
   const filesToUpload = getFiles(BUILD_DIR);
 
+  const failed = [];
   for (const f of filesToUpload) {
     process.stdout.write(`Uploading ${f.rel}... `);
     try {
@@ -163,10 +169,18 @@ async function deploy() {
       console.log('✓ Success');
     } catch (err) {
       console.log(`✗ Error: ${err.message}`);
+      failed.push(f.rel);
     }
   }
 
-  console.log(`\n🎉 Deployment Complete! Site is live on Hostinger for ${DOMAIN}`);
+  if (failed.length) {
+    throw new Error(`${failed.length} of ${filesToUpload.length} files failed to upload: ${failed.join(', ')}`);
+  }
+
+  console.log(`\n🎉 Deployment Complete! ${filesToUpload.length} files uploaded to Hostinger for ${DOMAIN}`);
 }
 
-deploy().catch(err => console.error('Deployment error:', err.message));
+deploy().catch(err => {
+  console.error('Deployment error:', err.message);
+  process.exitCode = 1;
+});

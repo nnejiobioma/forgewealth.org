@@ -14,7 +14,7 @@ collections:
   - name: "reviews"
     label: "Landing Pages & Review Posts"
     label_singular: "Landing Page Post"
-    description: "Create review posts. Each post gets its own page at /reviews/your-post-slug/ and appears on the homepage and in search after the site is rebuilt and deployed."
+    description: "Create review posts. Each post gets its own page at /reviews/your-post-slug/ and appears on the homepage and in search a few minutes after publishing, once the automatic deploy finishes."
     folder: "content/reviews"
     create: true
     slug: "{{slug}}"

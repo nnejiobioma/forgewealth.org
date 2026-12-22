@@ -70,15 +70,21 @@ node audit-responsive.js   # with a server running on port 3000
 
 Create a post in Decap CMS (`/admin`) or add a JSON file to `content/reviews/`. The file name becomes the URL: `content/reviews/my-product.json` is published at `/reviews/my-product/`, and it appears on the homepage, the gadgets page (non-hosting reviews), in search, in the footer and in the sitemap.
 
-New or edited reviews go live only after the site is rebuilt and deployed.
+Publishing a review commits it to `main`, which triggers the auto-deploy; it is live a few minutes later.
 
 ## Deploying
+
+**Automatic:** every push to `main` (including reviews published in Decap CMS) runs the **Build & Deploy to Hostinger** GitHub Action (`.github/workflows/deploy.yml`), which builds the site and uploads `_site/`. Pushes that only change Markdown files or dev scripts are skipped. You can also start a deploy from the repository's **Actions** tab with **Run workflow**.
+
+The Action needs a repository secret named `HOSTINGER_API_TOKEN` (GitHub → Settings → Secrets and variables → Actions).
+
+**Manual:**
 
 ```bash
 npm run deploy       # builds, then uploads _site/ to Hostinger
 ```
 
-`deploy.js` needs `HOSTINGER_API_TOKEN` in a local `.env` file. It uploads and overwrites files but never deletes them, so remove retired files from `public_html` in Hostinger's File Manager.
+Locally, `deploy.js` reads `HOSTINGER_API_TOKEN` from a `.env` file. Deploys upload and overwrite files but never delete them, so remove retired files from `public_html` in Hostinger's File Manager.
 
 ---
 
