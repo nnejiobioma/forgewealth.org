@@ -37,13 +37,30 @@ collections:
       - { label: "Current / Promo Price", name: "price", widget: "string", hint: "e.g. $2.99/mo or $1,499.00" }
       - { label: "Original Strikethrough Price (Optional)", name: "original_price", widget: "string", required: false, hint: "e.g. $1,599.00 list price. For hosting, put the renewal price in the summary instead of using a strikethrough." }
       - { label: "Affiliate Link (Target URL)", name: "affiliate_url", widget: "string", hint: "Your affiliate tracking link where visitors go when clicking the CTA button" }
-      - { label: "CTA Button Text (Optional)", name: "cta_text", widget: "string", required: false, default: "Claim Deal / Check Best Price →" }
+      - { label: "CTA Button Text (Optional)", name: "cta_text", widget: "string", required: false, default: "Check price at retailer" }
       - { label: "Coupon Code (Optional)", name: "coupon_code", widget: "string", required: false, hint: "Only enter a code the vendor actually issued and that works at checkout. Leave blank otherwise." }
       - { label: "Featured Image", name: "thumbnail", widget: "image", default: "assets/tech-gear.jpg" }
       - { label: "Hero Summary & Verdict", name: "summary", widget: "text", hint: "2-3 sentence summary shown in the hero section, verdict box, and review card" }
       - { label: "Pros (What We Like)", name: "pros", widget: "list", field: { label: "Pro Point", name: "pro", widget: "string" } }
       - { label: "Cons (Watch Out For)", name: "cons", widget: "list", field: { label: "Con Point", name: "con", widget: "string" } }
+      - { label: "Verdict (Optional)", name: "verdict", widget: "text", required: false, hint: "1-2 sentence bottom line shown in the verdict box, e.g. who it's best for. Leave blank to show just the score and pros/cons." }
+      - { label: "Last Updated (Optional)", name: "updated", widget: "string", required: false, hint: "e.g. December 2026. Shown in the byline." }
       - { label: "Full Landing Page Body (Markdown)", name: "body", widget: "markdown", required: false, hint: "Write your full review using headings (##, ###), bold text, quotes (>), bullet lists, and links. Only describe tests you actually ran; attribute specs and figures to their source (e.g. Apple-rated)." }
+      - label: "Key Specs (Optional)"
+        name: "specs"
+        widget: "list"
+        required: false
+        hint: "Shown as a table. Use manufacturer figures and say so, e.g. Battery: Up to 22 hours (Apple-rated)."
+        fields:
+          - { label: "Spec", name: "label", widget: "string" }
+          - { label: "Value", name: "value", widget: "string" }
+      - label: "FAQ (Optional)"
+        name: "faq"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Question", name: "question", widget: "string" }
+          - { label: "Answer", name: "answer", widget: "text" }
 
   - name: "settings"
     label: "Site Settings & Promo Banner"

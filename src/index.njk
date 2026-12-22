@@ -4,178 +4,101 @@ title: "Smart Tech Reviews | Independent Tech & Hosting Reviews (2026)"
 description: "Independent, research-based reviews of laptops, audio gear, desk hardware and web hosting, with honest pros, cons and real renewal pricing."
 permalink: /
 ---
-    <section class="hero-section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-left">
-          <div class="hero-badge-row">
-            <span class="badge-pill badge-pill-blue">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              Research-Based Reviews
-            </span>
-            <span class="badge-pill badge-pill-green">
-              Updated Q4 2026
-            </span>
-          </div>
+    <!-- Hero -->
+    <section class="home-hero">
+      <div class="container">
+        <span class="eyebrow">Independent reviews &middot; Updated {{ site.year }}</span>
+        <h1>Honest reviews of the tech and hosting <em>you're about to buy.</em></h1>
+        <p class="hero-lede">
+          We dig through specs, independent test data and owner feedback, then tell you plainly who each product is for and what it really costs, renewal prices included.
+        </p>
 
-          <h1 class="hero-title">
-            Honest Research.<br>
-            <span class="highlight">Smarter Hardware</span> &amp; Cloud Picks.
-          </h1>
+        <form class="hero-search" id="heroSearchForm" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <label for="heroSearchInput" class="visually-hidden">Search reviews</label>
+          <input type="search" id="heroSearchInput" placeholder="Try “MacBook”, “headphones” or “hosting”" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
 
-          <p class="hero-description">
-            We dig through specs, independent test data and owner feedback on laptops, audio gear, desk hardware and web hosting, then tell you plainly who each product is for and what it really costs.
-          </p>
-
-          <!-- Interactive Search Box -->
-          <form class="hero-search-box" id="heroSearchForm" role="search">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="heroSearchInput" placeholder="Search MacBook Pro, Sony XM5, keyboards, cloud hosting..." aria-label="Search reviews and tech">
-            <button type="submit" class="btn btn-primary btn-sm">Find Reviews</button>
-          </form>
-
-          <!-- Quick Category Chips -->
-          <div class="hero-quick-chips">
-            <span class="chips-label">Trending:</span>
-            <a href="/reviews/macbook-pro-14/" class="chip">MacBook Pro 14"</a>
-            <a href="/reviews/sony-wh-1000xm5/" class="chip">Sony WH-1000XM5</a>
-            <a href="/reviews/keychron-q1-pro/" class="chip">Keychron Q1 Pro</a>
-            <a href="/reviews/siteground-cloud/" class="chip">SiteGround</a>
-            <a href="/reviews/cloudways-managed/" class="chip">Cloudways Cloud</a>
-          </div>
-        </div>
-
-        <!-- Hero Right: Featured Deal Showcase -->
-        <div class="hero-right">
-          <div class="featured-deal-card">
-            <span class="deal-card-badge">#1 Editor's Choice 2026</span>
-            
-            <div class="deal-card-header">
-              <div class="deal-brand">
-                <div class="deal-brand-logo">SG</div>
-                <div class="deal-brand-meta">
-                  <h4>SiteGround</h4>
-                  <p>Managed Google Cloud Hosting</p>
-                </div>
-              </div>
-              <div class="deal-score-badge">
-                <strong>9.6</strong>
-                <span>Exceptional</span>
-              </div>
-            </div>
-
-            <div class="deal-price-block">
-              <div class="deal-pricing-left">
-                <span class="deal-price-strike">$17.99</span>
-                <span class="deal-price-main">$2.99</span>
-                <span class="deal-price-period">/mo</span>
-              </div>
-              <span class="deal-discount-pill">Intro price</span>
-            </div>
-
-            <ul class="deal-highlights-list">
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Powered by <strong>Google Cloud Platform</strong> NVMe Network
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <strong>Free Daily Backups</strong>, Free SSL &amp; Custom CDN
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Built-in SuperCacher caching &amp; free CDN
-              </li>
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                30-Day Money-Back Guarantee &amp; 24/7 Expert Support
-              </li>
-            </ul>
-
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
-              Introductory price for the first term; renews at $17.99/mo. Prices change often, so check SiteGround for current rates.
-            </p>
-
-            <div class="card-action-row" style="display: flex; gap: 0.75rem;">
-              <a href="https://www.siteground.com" target="_blank" rel="noopener sponsored" class="btn btn-green" style="flex: 1;">
-                See SiteGround Plans &rarr;
-              </a>
-              <a href="/reviews/siteground-cloud/" class="btn btn-secondary" style="flex: 0.85;">
-                Read Full Review
-              </a>
-            </div>
-          </div>
+        <div class="chips">
+          <span class="chips-label">Popular:</span>
+          {%- for r in reviews %}
+          <a href="{{ r.url }}" class="chip">{{ r.product }}</a>
+          {%- endfor %}
         </div>
       </div>
     </section>
 
-    <!-- Trust Strip -->
-    <section class="trust-strip" aria-label="Our core review principles">
+    <!-- Trust row -->
+    <div class="container">
+      <div class="trust-row">
+        <div class="trust-item">
+          <h3>Independent</h3>
+          <p>No brand can pay for a placement or a higher score.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Research-based</h3>
+          <p>Specs, independent test data and owner feedback, cross-checked.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Real pricing</h3>
+          <p>We show renewal prices, not just intro deals.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Clear disclosure</h3>
+          <p>We tell you when a link earns us a commission.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top picks -->
+    <section class="section">
       <div class="container">
-        <div class="trust-grid">
-          <div class="trust-item">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </div>
-            <div class="trust-text">
-              <h4>100% Independent</h4>
-              <p>No brand can pay for a placement or a higher score.</p>
-            </div>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Best of {{ site.year }}</span>
+            <h2>Our top picks</h2>
+            <p>The highest-rated product in each category we cover.</p>
           </div>
+        </div>
 
-          <div class="trust-item">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        <div class="picks-grid">
+          {%- for r in reviews | topPicks %}
+          <a href="{{ r.url }}" class="pick-card">
+            <img src="{{ r.thumbnail | assetPath }}" alt="" loading="lazy" width="640" height="400">
+            <div class="pick-body">
+              <span class="pick-label">{{ r.badge or ('Best in ' + r.categoryShort) }}</span>
+              <h3>{{ r.product }}</h3>
+              <div class="pick-meta">
+                <span class="score">{{ r.score }}<small>/10</small></span>
+                <span>{{ r.price }}</span>
+              </div>
             </div>
-            <div class="trust-text">
-              <h4>Research-Based</h4>
-              <p>Specs, independent test data &amp; owner feedback.</p>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            </div>
-            <div class="trust-text">
-              <h4>Real Pricing</h4>
-              <p>We show renewal prices, not just intro deals.</p>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-            </div>
-            <div class="trust-text">
-              <h4>Clear Disclosure</h4>
-              <p>We tell you when a link earns us a commission.</p>
-            </div>
-          </div>
+          </a>
+          {%- endfor %}
         </div>
       </div>
     </section>
 
-    <!-- Category Tabs & Reviews Section -->
-    <section class="section section-light" id="reviews-grid-section">
+    <!-- All reviews -->
+    <section class="section section-alt" id="reviews">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Researched &amp; Rated</span>
-          <h2>In-Depth Hardware &amp; Hosting Reviews</h2>
-          <p class="section-subtitle">
-            Our research-based reviews of creator laptops, noise-cancelling headphones, mechanical keyboards and web hosting platforms.
-          </p>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Reviews</span>
+            <h2>Latest reviews</h2>
+            <p>Research-based reviews of laptops, headphones, desk gear and web hosting.</p>
+          </div>
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="category-tabs" role="tablist">
-          <button class="category-tab-btn active" data-category="all" type="button">All Categories</button>
-          <button class="category-tab-btn" data-category="laptops" type="button">Laptops &amp; PCs</button>
-          <button class="category-tab-btn" data-category="audio" type="button">Audio &amp; Headphones</button>
-          <button class="category-tab-btn" data-category="accessories" type="button">Accessories &amp; Desk</button>
-          <button class="category-tab-btn" data-category="hosting" type="button">Cloud &amp; Hosting</button>
+        <div class="filter-bar" aria-label="Filter reviews by category">
+          <button class="filter-btn category-tab-btn active" data-category="all" type="button" aria-pressed="true">All</button>
+          <button class="filter-btn category-tab-btn" data-category="laptops" type="button" aria-pressed="false">Laptops</button>
+          <button class="filter-btn category-tab-btn" data-category="audio" type="button" aria-pressed="false">Audio</button>
+          <button class="filter-btn category-tab-btn" data-category="accessories" type="button" aria-pressed="false">Accessories</button>
+          <button class="filter-btn category-tab-btn" data-category="hosting" type="button" aria-pressed="false">Web hosting</button>
         </div>
 
-        <!-- Reviews Grid -->
         <div class="cards-grid">
           {%- for r in reviews %}
           {% include "partials/review-card.njk" %}
@@ -184,332 +107,113 @@ permalink: /
       </div>
     </section>
 
-    <!-- Best Web Hosting Comparison Matrix Section -->
+    <!-- Hosting comparison -->
     <section class="section" id="hosting-comparison">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">2026 Hosting Comparison</span>
-          <h2>Best Cloud &amp; Web Hosting Providers Compared</h2>
-          <p class="section-subtitle">
-            How the leading hosts compare on infrastructure, features, ease of use and long-term price, including what you pay after the intro deal ends.
-          </p>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Web hosting</span>
+            <h2>Best web hosting, compared</h2>
+            <p>How the leading hosts compare on infrastructure, features and long-term price, including what you pay after the intro deal ends.</p>
+          </div>
+          <a href="/hosting.html" class="section-link">Full hosting guide &rarr;</a>
         </div>
-
-        <div class="table-scroll-hint">👉 Swipe table to view all columns &rarr;</div>
-        <div class="table-wrapper">
-          <table class="comparison-table" aria-label="Web Hosting Provider Comparison">
-            <thead>
-              <tr>
-                <th scope="col" style="width: 25%;">Provider</th>
-                <th scope="col" style="width: 14%;">STR Score</th>
-                <th scope="col" style="width: 28%;">Key Specifications</th>
-                <th scope="col" style="width: 18%;">Starting Price</th>
-                <th scope="col" style="width: 15%; text-align: center;">Visit Site</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Row 1: SiteGround (Highlighted Winner) -->
-              <tr class="highlighted-row">
-                <td>
-                  <div class="table-provider-cell">
-                    <span class="rank-badge rank-gold">#1</span>
-                    <div class="provider-info">
-                      <h4>SiteGround</h4>
-                      <span class="badge badge-winner">Editor's Choice &bull; Best Overall</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <div class="score-cell">
-                    <span class="score-num" style="color: var(--brand-blue);">9.6 / 10</span>
-                    <div class="stars-row">★★★★★</div>
-                  </div>
-                </td>
-                <td>
-                  <ul class="specs-list">
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Infrastructure: <span class="strong">Google Cloud SSD</span></span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Free Automated Daily Backups &amp; SSL</span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>SuperCacher + Custom Site Tools Panel</span></li>
-                  </ul>
-                </td>
-                <td>
-                  <div class="price-cell">
-                    <div class="current">$2.99<span class="period">/mo</span></div>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">Renews at $17.99/mo</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="cta-cell">
-                    <a href="https://www.siteground.com" target="_blank" rel="noopener sponsored" class="btn btn-primary btn-sm" style="width: 100%;">
-                      Get Deal &rarr;
-                    </a>
-                    <a href="/hosting.html#siteground" class="sub-link">View Specs</a>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 2: Cloudways -->
-              <tr>
-                <td>
-                  <div class="table-provider-cell">
-                    <span class="rank-badge rank-default">#2</span>
-                    <div class="provider-info">
-                      <h4>Cloudways</h4>
-                      <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Best Managed Cloud / VPS</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <div class="score-cell">
-                    <span class="score-num">9.5 / 10</span>
-                    <div class="stars-row">★★★★★</div>
-                  </div>
-                </td>
-                <td>
-                  <ul class="specs-list">
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Deploy DigitalOcean, AWS, or GCP</span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Dedicated Cloud RAM &amp; NVMe CPU</span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Pay-as-you-go hourly/monthly billing</span></li>
-                  </ul>
-                </td>
-                <td>
-                  <div class="price-cell">
-                    <div class="current">$14.00<span class="period">/mo</span></div>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">No lock-in contracts</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="cta-cell">
-                    <a href="/hosting.html#cloudways" class="btn btn-secondary btn-sm" style="width: 100%;">
-                      View Plans
-                    </a>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 3: Kinsta -->
-              <tr>
-                <td>
-                  <div class="table-provider-cell">
-                    <span class="rank-badge rank-default">#3</span>
-                    <div class="provider-info">
-                      <h4>Kinsta</h4>
-                      <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Best Enterprise WordPress</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <div class="score-cell">
-                    <span class="score-num">9.3 / 10</span>
-                    <div class="stars-row">★★★★★</div>
-                  </div>
-                </td>
-                <td>
-                  <ul class="specs-list">
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Isolated Linux Containers + Cloudflare Edge</span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>35+ Global Data Center Locations</span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span> Built-in APM Performance Monitoring</span></li>
-                  </ul>
-                </td>
-                <td>
-                  <div class="price-cell">
-                    <div class="current">$30.00<span class="period">/mo</span></div>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">First month free</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="cta-cell">
-                    <a href="/hosting.html#kinsta" class="btn btn-secondary btn-sm" style="width: 100%;">
-                      View Plans
-                    </a>
-                  </div>
-                </td>
-              </tr>
-
-              <!-- Row 4: Bluehost -->
-              <tr>
-                <td>
-                  <div class="table-provider-cell">
-                    <span class="rank-badge rank-default">#4</span>
-                    <div class="provider-info">
-                      <h4>Bluehost</h4>
-                      <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 600;">Best Budget Starter</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <div class="score-cell">
-                    <span class="score-num">8.9 / 10</span>
-                    <div class="stars-row">★★★★☆</div>
-                  </div>
-                </td>
-                <td>
-                  <ul class="specs-list">
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Storage: 10GB NVMe SSD</span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Free Domain for 1st Year</span></li>
-                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Easy 1-Click WordPress Setup</span></li>
-                  </ul>
-                </td>
-                <td>
-                  <div class="price-cell">
-                    <div class="current">$2.95<span class="period">/mo</span></div>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">Renews at $11.99/mo</span>
-                  </div>
-                </td>
-                <td>
-                  <div class="cta-cell">
-                    <a href="/hosting.html#bluehost" class="btn btn-secondary btn-sm" style="width: 100%;">
-                      View Plans
-                    </a>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div style="text-align: center; margin-top: 1.5rem;">
-          <a href="/hosting.html" class="btn btn-secondary">
-            See the Full Hosting Comparison &rarr;
-          </a>
-        </div>
+        {% include "partials/hosting-table.njk" %}
       </div>
     </section>
 
-    <!-- Interactive Tools: Plan Finder & Buyer Checklist -->
-    <section class="interactive-section section-light" id="tools">
+    <!-- Tools -->
+    <section class="section section-alt" id="tools">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Interactive Tools</span>
-          <h2>Make the Smart Choice in Seconds</h2>
-          <p class="section-subtitle">
-            Not sure which hosting plan fits your project? Get a quick recommendation and know what to check before you pay.
-          </p>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Tools</span>
+            <h2>Choose hosting in a minute</h2>
+            <p>Get a quick recommendation, and know what to check before you pay.</p>
+          </div>
         </div>
 
-        <div class="interactive-grid">
-          <!-- Tool 1: Quiz -->
-          <div class="interactive-box">
-            <h3>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-              Hosting Plan Finder Quiz
-            </h3>
-            <p class="tool-desc">Answer 2 simple questions to get your ideal cloud or web hosting match.</p>
+        <div class="tools-grid">
+          <!-- Plan finder -->
+          <div class="tool-card">
+            <h3>Hosting plan finder</h3>
+            <p>Answer two questions to get a match.</p>
 
             <div class="quiz-step">
-              <label>1. What type of website are you building?</label>
-              <div class="quiz-options">
-                <button type="button" class="quiz-btn quiz-opt-btn selected" data-step="type" data-val="blog">
-                  Personal Blog / Portfolio
-                </button>
-                <button type="button" class="quiz-btn quiz-opt-btn" data-step="type" data-val="business">
-                  Small Business / Agency
-                </button>
-                <button type="button" class="quiz-btn quiz-opt-btn" data-step="type" data-val="ecommerce">
-                  Online Store / WooCommerce
-                </button>
-                <button type="button" class="quiz-btn quiz-opt-btn" data-step="type" data-val="community">
-                  High-Traffic / SaaS App
-                </button>
+              <span class="quiz-step-label" id="quizTypeLabel">1. What are you building?</span>
+              <div class="quiz-options" role="group" aria-labelledby="quizTypeLabel">
+                <button type="button" class="quiz-btn quiz-opt-btn selected" data-step="type" data-val="blog" aria-pressed="true">Blog or portfolio</button>
+                <button type="button" class="quiz-btn quiz-opt-btn" data-step="type" data-val="business" aria-pressed="false">Small business site</button>
+                <button type="button" class="quiz-btn quiz-opt-btn" data-step="type" data-val="ecommerce" aria-pressed="false">Online store</button>
+                <button type="button" class="quiz-btn quiz-opt-btn" data-step="type" data-val="community" aria-pressed="false">High-traffic site or app</button>
               </div>
             </div>
 
             <div class="quiz-step">
-              <label>2. What is your expected monthly traffic?</label>
-              <div class="quiz-options">
-                <button type="button" class="quiz-btn quiz-opt-btn" data-step="traffic" data-val="light">
-                  0 – 10,000 visits/mo
-                </button>
-                <button type="button" class="quiz-btn quiz-opt-btn selected" data-step="traffic" data-val="medium">
-                  10,000 – 100,000 visits/mo
-                </button>
-                <button type="button" class="quiz-btn quiz-opt-btn" data-step="traffic" data-val="heavy">
-                  100,000+ visits/mo
-                </button>
-                <button type="button" class="quiz-btn quiz-opt-btn" data-step="traffic" data-val="uncertain">
-                  Just starting out
-                </button>
+              <span class="quiz-step-label" id="quizTrafficLabel">2. Expected monthly visits?</span>
+              <div class="quiz-options" role="group" aria-labelledby="quizTrafficLabel">
+                <button type="button" class="quiz-btn quiz-opt-btn" data-step="traffic" data-val="light" aria-pressed="false">Under 10,000</button>
+                <button type="button" class="quiz-btn quiz-opt-btn selected" data-step="traffic" data-val="medium" aria-pressed="true">10,000 – 100,000</button>
+                <button type="button" class="quiz-btn quiz-opt-btn" data-step="traffic" data-val="heavy" aria-pressed="false">Over 100,000</button>
+                <button type="button" class="quiz-btn quiz-opt-btn" data-step="traffic" data-val="uncertain" aria-pressed="false">Just starting out</button>
               </div>
             </div>
 
-            <!-- Quiz Result Output -->
-            <div class="quiz-result-card active" id="quizResultCard">
-              <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-blue); text-transform: uppercase; font-family: var(--font-mono);">Recommended Match</span>
-              <h4 id="quizResultTitle" style="margin: 0.35rem 0; font-size: 1.25rem;">SiteGround GrowBig Managed Hosting</h4>
-              <p id="quizResultDesc" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.85rem;">
-                Google Cloud SSD infrastructure, on-demand backups, Ultrafast PHP, staging environment, and free CDN. SiteGround recommends it for sites up to about 100,000 monthly visits.
-              </p>
-              <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-light); padding-top: 0.85rem;">
-                <div id="quizResultPrice" style="font-size: 1.4rem; font-weight: 800; color: var(--dark-slate);">
-                  $4.99 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">intro price, renews higher</span>
-                </div>
-                <a id="quizResultLink" href="/hosting.html#siteground" class="btn btn-primary btn-sm">
-                  View Plan &rarr;
-                </a>
+            <div class="quiz-result" id="quizResultCard" aria-live="polite">
+              <span class="eyebrow">Recommended</span>
+              <h4 id="quizResultTitle">SiteGround GrowBig</h4>
+              <p id="quizResultDesc">Google Cloud infrastructure, on-demand backups, staging and a free CDN. SiteGround recommends it for sites up to about 100,000 monthly visits.</p>
+              <div class="quiz-result-foot">
+                <span class="quiz-price" id="quizResultPrice">$4.99<small>/mo intro price, renews higher</small></span>
+                <a id="quizResultLink" href="/reviews/siteground-cloud/" class="btn btn-primary btn-sm">Read SiteGround review &rarr;</a>
               </div>
             </div>
           </div>
 
-          <!-- Tool 2: Hosting Buyer's Checklist -->
-          <div class="interactive-box">
-            <h3>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2.5"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-              Before You Buy Hosting: 5 Checks
-            </h3>
-            <p class="tool-desc">The advertised price is rarely what you pay over time. Check these before you sign up.</p>
-
-            <ul class="buyer-checklist">
+          <!-- Checklist -->
+          <div class="tool-card">
+            <h3>Before you buy hosting: 5 checks</h3>
+            <p>The advertised price is rarely what you pay over time.</p>
+            <ul class="checklist">
               <li><strong>Renewal price.</strong> Intro rates usually apply to the first term only. Find the regular monthly price and budget for it.</li>
               <li><strong>Term length.</strong> The lowest advertised price often requires paying 1&ndash;3 years upfront.</li>
-              <li><strong>Site limits.</strong> Entry plans may allow only one website. Check how many you can host.</li>
+              <li><strong>Site limits.</strong> Entry plans may allow only one website.</li>
               <li><strong>What's included.</strong> Backups, SSL, email and a CDN are free on some hosts and paid add-ons on others.</li>
               <li><strong>Refund window.</strong> Know how long the money-back guarantee lasts and whether setup or domain fees are refundable.</li>
             </ul>
-
-            <div style="margin-top: 1.5rem;">
-              <a href="/hosting.html" class="btn btn-green" style="width: 100%;">
-                Compare Hosting Plans &amp; Renewal Prices &rarr;
-              </a>
-            </div>
+            <a href="/hosting.html" class="btn btn-secondary btn-block">Compare plans &amp; renewal prices &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Testing Methodology -->
+    <!-- How we review -->
     <section class="section" id="methodology">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Editorial Integrity</span>
-          <h2>How We Choose Our Picks</h2>
-          <p class="section-subtitle">
-            We don't copy press releases. We compare each product against its rivals using several independent sources, then make a clear call.
-          </p>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Editorial standards</span>
+            <h2>How we choose our picks</h2>
+            <p>We don't copy press releases. We compare each product against its rivals using several independent sources, then make a clear call.</p>
+          </div>
+          <a href="/about.html#methodology" class="section-link">Our full methodology &rarr;</a>
         </div>
 
-        <div class="testing-process-grid">
-          <div class="process-card">
-            <div class="process-step-num">01</div>
-            <h4>Research Widely</h4>
-            <p>
-              We gather manufacturer specs, independent lab results from established publications, and long-term owner feedback, and cross-check them against each other.
-            </p>
+        <div class="steps-grid">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3>Research widely</h3>
+            <p>Manufacturer specs, independent lab results from established publications, and long-term owner feedback, cross-checked against each other.</p>
           </div>
-
-          <div class="process-card">
-            <div class="process-step-num">02</div>
-            <h4>Judge Real-World Fit</h4>
-            <p>
-              Specs only matter in context. We spell out who each product suits, who should skip it, and the trade-offs that don't show up on a spec sheet.
-            </p>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3>Judge real-world fit</h3>
+            <p>We spell out who each product suits, who should skip it, and the trade-offs that don't show up on a spec sheet.</p>
           </div>
-
-          <div class="process-card">
-            <div class="process-step-num">03</div>
-            <h4>Real-World Value Auditing</h4>
-            <p>
-              Great tech must also make financial sense. We factor renewal costs, warranty coverage, and build longevity into our final rating score.
-            </p>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3>Audit the full price</h3>
+            <p>We factor in renewal costs, warranty coverage and build longevity, so the cheapest sticker price doesn't win by default.</p>
           </div>
         </div>
       </div>

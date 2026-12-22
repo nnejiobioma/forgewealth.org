@@ -159,7 +159,7 @@ async function audit() {
                 // Allow elements with horizontal scroll enabled like .table-wrapper
                 if (style.overflowX === 'auto' || style.overflowX === 'scroll') continue;
                 // Allow table contents inside scrollable wrapper
-                if (el.closest('.table-wrapper')) continue;
+                if (el.closest('.table-wrapper, .table-wrap')) continue;
 
                 if (rect.right > docWidth + 2) {
                   offending.push({

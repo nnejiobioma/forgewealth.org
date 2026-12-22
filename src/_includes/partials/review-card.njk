@@ -1,35 +1,20 @@
 {#- Expects `r`: one item from the reviews data -#}
 <article class="review-card" id="{{ r.slug }}" data-category="{{ r.category }}">
   <div class="review-card-media">
-    <img src="{{ r.thumbnail | assetPath }}" alt="{{ r.product }}" loading="lazy">
-    <span class="card-category-badge">{{ r.categoryShort }}</span>
-    {%- if r.score %}
-    <span class="card-score-pill"><span>★</span> {{ r.score }}</span>
-    {%- endif %}
+    <img src="{{ r.thumbnail | assetPath }}" alt="" loading="lazy" width="640" height="360">
   </div>
   <div class="review-card-body">
-    <h3 class="review-card-title">
-      <a href="{{ r.url }}">{{ r.title }}</a>
-    </h3>
-    <p class="review-card-summary">{{ r.summary }}</p>
-
-    <div class="pros-cons-mini">
-      {%- for p in r.pros.slice(0, 2) %}
-      <div class="pros-mini"><span class="icon">✓</span><span>{{ p }}</span></div>
-      {%- endfor %}
-      {%- if r.cons[0] %}
-      <div class="cons-mini"><span class="icon">✗</span><span>{{ r.cons[0] }}</span></div>
+    <div class="card-meta">
+      <span class="card-category">{{ r.categoryShort }}</span>
+      {%- if r.score %}
+      <span class="score" aria-label="Rated {{ r.score }} out of 10">{{ r.score }}<small>/10</small></span>
       {%- endif %}
     </div>
-
+    <h3 class="review-card-title"><a href="{{ r.url }}">{{ r.title }}</a></h3>
+    <p class="review-card-summary">{{ r.summary }}</p>
     <div class="review-card-footer">
-      <div class="card-price-info">
-        <span class="card-price-label">{{ 'Starts at' if r.isHosting else 'Best Price' }}</span>
-        <span class="card-price-val">{{ r.price or 'Check price' }}</span>
-      </div>
-      <a href="{{ r.url }}" class="btn btn-primary btn-sm">
-        Read Review &rarr;
-      </a>
+      <span class="card-price"><span>{{ 'From' if r.isHosting else 'Price' }}</span>{{ r.price or 'See retailer' }}</span>
+      <span class="card-cta" aria-hidden="true">Read review &rarr;</span>
     </div>
   </div>
 </article>

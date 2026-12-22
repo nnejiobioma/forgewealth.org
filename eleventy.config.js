@@ -64,6 +64,16 @@ module.exports = function (eleventyConfig) {
     }))
   );
 
+  // Highest-rated review in each category, for the homepage "top picks" row
+  eleventyConfig.addFilter('topPicks', (reviews, order = ['hosting', 'laptops', 'audio', 'accessories']) => {
+    const picks = [];
+    for (const cat of order) {
+      const best = (reviews || []).find((r) => r.category === cat);
+      if (best) picks.push(best);
+    }
+    return picks;
+  });
+
   // Other reviews for the sidebar: same category first, then highest rated
   eleventyConfig.addFilter('relatedReviews', (reviews, current, limit = 4) => {
     const others = (reviews || []).filter((r) => r.slug !== current.slug);

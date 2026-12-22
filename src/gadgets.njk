@@ -1,30 +1,26 @@
 ---
 layout: layouts/base.njk
 title: "Tech & Gadget Reviews 2026: Laptops, Audio, Desk Accessories | Smart Tech Reviews"
-description: "Discover hands-on reviews of top gadgets, creator laptops, noise-cancelling headphones, mechanical keyboards, and desk tech. Compare specs, pros and cons, and current prices."
+description: "Research-based reviews of creator laptops, noise-cancelling headphones, mechanical keyboards and desk tech. Compare specs, pros and cons, and current prices."
 permalink: /gadgets.html
-headerCta:
-  text: "Hardware Picks"
-  url: "#featured-gadgets"
 ---
-    <!-- Gadgets Hero -->
-    <section class="hero-section" style="padding: 4rem 0 3.5rem;">
-      <div class="container" style="text-align: center; max-width: 820px;">
-        <div class="hero-badge-row" style="justify-content: center;">
-          <span class="badge-pill badge-pill-blue">Hardware Buying Guides</span>
-          <span class="badge-pill badge-pill-green">Research-Based</span>
-        </div>
-        <h1 class="hero-title" style="margin-bottom: 1rem;">Gear Worth Buying: <span class="highlight">Laptops, Audio &amp; Desk Tech</span></h1>
-        <p class="hero-description" style="margin: 0 auto;">
-          We compare specs, independent test results and long-term owner feedback so you can invest in gear that lasts, and know its trade-offs before you buy.
-        </p>
-      </div>
-    </section>
-
-    <!-- Category Filter Bar -->
-    <section class="section" id="featured-gadgets" style="padding-top: 3.5rem;">
+    <header class="page-head">
       <div class="container">
-        <!-- Grid of Gadget Reviews -->
+        <span class="eyebrow">Tech &amp; gear</span>
+        <h1>Gear worth buying: laptops, audio and desk tech</h1>
+        <p class="lede">We compare specs, independent test results and long-term owner feedback, so you can buy gear that lasts and know its trade-offs before you pay.</p>
+      </div>
+    </header>
+
+    <section class="section" id="featured-gadgets">
+      <div class="container">
+        <div class="filter-bar" aria-label="Filter reviews by category">
+          <button class="filter-btn category-tab-btn active" data-category="all" type="button" aria-pressed="true">All gear</button>
+          <button class="filter-btn category-tab-btn" data-category="laptops" type="button" aria-pressed="false">Laptops</button>
+          <button class="filter-btn category-tab-btn" data-category="audio" type="button" aria-pressed="false">Audio</button>
+          <button class="filter-btn category-tab-btn" data-category="accessories" type="button" aria-pressed="false">Accessories</button>
+        </div>
+
         <div class="cards-grid">
           {%- for r in reviews %}{% if not r.isHosting %}
           {% include "partials/review-card.njk" %}
@@ -33,21 +29,18 @@ headerCta:
       </div>
     </section>
 
-    <!-- Cloud Infrastructure Cross-Promotion Section -->
-    <section class="section section-light">
-      <div class="container" style="text-align: center; max-width: 780px;">
-        <span class="section-tag">Need Cloud Infrastructure For Your Project?</span>
-        <h2>Compare Our Top-Rated Cloud &amp; Web Hosts</h2>
-        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
-          Compare infrastructure, features and real renewal prices across SiteGround, Cloudways, Kinsta and Bluehost.
-        </p>
-        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-          <a href="/hosting.html" class="btn btn-primary btn-lg">
-            Compare Cloud Providers &rarr;
-          </a>
-          <a href="/about.html#methodology" class="btn btn-secondary btn-lg">
-            How We Review
-          </a>
+    <section class="section">
+      <div class="container">
+        <div class="promo">
+          <div>
+            <span class="eyebrow">Also on Smart Tech Reviews</span>
+            <h2>Need web hosting for your project?</h2>
+            <p>Compare infrastructure, features and real renewal prices across SiteGround, Cloudways, Kinsta and Bluehost.</p>
+          </div>
+          <div class="actions">
+            <a href="/hosting.html" class="btn btn-primary">Compare hosting &rarr;</a>
+            <a href="/about.html#methodology" class="btn btn-secondary">How we review</a>
+          </div>
         </div>
       </div>
     </section>

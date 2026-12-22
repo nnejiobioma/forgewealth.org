@@ -1,13 +1,16 @@
 /**
- * Smart Tech Reviews (STR) - Interactive client features
- * Pages and review content are pre-rendered by Eleventy; this file only adds interactivity:
- * - Search Filter & Modal
- * - 1-Click Affiliate Coupon Copy & Toast Notification
- * - Interactive Hosting Plan Finder Quiz
- * - Category Tab Filtering & Mobile Menu
+ * Smart Tech Reviews — client-side interactivity.
+ * Pages and review content are pre-rendered by Eleventy; this file only adds:
+ * - Mobile menu
+ * - Search modal (index embedded in each page at build time)
+ * - Coupon copy (only shown for reviews with a real vendor code)
+ * - Hosting plan finder quiz
+ * - Category filter on review grids
  */
 
-// Search index is generated at build time from content/reviews (see src/_includes/layouts/base.njk)
+// ----------------------------------------------------
+// Helpers
+// ----------------------------------------------------
 function loadSearchIndex() {
   const el = document.getElementById('searchIndex');
   if (!el) return [];
@@ -29,6 +32,21 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function showToast(message) {
+  let toast = document.getElementById('toastNotification');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toastNotification';
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initSearch();
@@ -38,287 +56,246 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ----------------------------------------------------
-// 1. Mobile Menu Toggle
+// 1. Mobile menu
 // ----------------------------------------------------
+const MENU_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+const CLOSE_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobileMenuToggle');
   const mainNav = document.getElementById('mainNav');
+  if (!toggleBtn || !mainNav) return;
 
-  if (toggleBtn && mainNav) {
-    function closeMenu() {
-      mainNav.classList.remove('active');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
-    }
-
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      mainNav.classList.toggle('active');
-      const isExpanded = mainNav.classList.contains('active');
-      toggleBtn.setAttribute('aria-expanded', isExpanded);
-      toggleBtn.innerHTML = isExpanded 
-        ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
-        : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
-    });
-
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (mainNav.classList.contains('active') && !mainNav.contains(e.target) && !toggleBtn.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mainNav.classList.contains('active')) {
-        closeMenu();
-      }
-    });
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && mainNav.classList.contains('active')) {
-        closeMenu();
-      }
-    });
+  function setOpen(open) {
+    mainNav.classList.toggle('active', open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggleBtn.innerHTML = open ? CLOSE_ICON : MENU_ICON;
   }
-}
 
-// ----------------------------------------------------
-// 2. 1-Click Coupon Code Copy with Toast Feedback
-// ----------------------------------------------------
-function initCouponCopy() {
-  const copyButtons = document.querySelectorAll('.copy-btn');
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!mainNav.classList.contains('active'));
+  });
 
-  copyButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const code = btn.getAttribute('data-coupon');
-      if (!code) return;
+  mainNav.querySelectorAll('a, button').forEach((el) => el.addEventListener('click', () => setOpen(false)));
 
-      navigator.clipboard.writeText(code).then(() => {
-        showToast(`Coupon "${code}" copied.`);
-        btn.textContent = 'Copied!';
-        btn.style.backgroundColor = '#10b981';
-        btn.style.borderColor = '#10b981';
-        btn.style.color = '#ffffff';
+  document.addEventListener('click', (e) => {
+    if (mainNav.classList.contains('active') && !mainNav.contains(e.target) && !toggleBtn.contains(e.target)) {
+      setOpen(false);
+    }
+  });
 
-        setTimeout(() => {
-          btn.textContent = 'Copy Code';
-          btn.style.backgroundColor = '';
-          btn.style.borderColor = '';
-          btn.style.color = '';
-        }, 3000);
-      }).catch(() => {
-        showToast(`Coupon code: ${code}`);
-      });
-    });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+      setOpen(false);
+      toggleBtn.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 820 && mainNav.classList.contains('active')) setOpen(false);
   });
 }
 
-function showToast(message) {
-  let toast = document.getElementById('toastNotification');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'toastNotification';
-    toast.className = 'toast';
-    document.body.appendChild(toast);
-  }
-  
-  toast.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> ${escapeHtml(message)}`;
-  toast.classList.add('show');
-  
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3500);
-}
-
 // ----------------------------------------------------
-// 3. Search Filter & Modal
+// 2. Search modal
 // ----------------------------------------------------
 function initSearch() {
-  const searchToggles = document.querySelectorAll('.search-toggle-btn');
-  const searchModal = document.getElementById('searchModal');
-  const closeModalBtn = document.getElementById('modalCloseBtn');
-  const modalInput = document.getElementById('modalSearchInput');
-  const resultsContainer = document.getElementById('modalResultsList');
-  const heroSearchInput = document.getElementById('heroSearchInput');
-  const heroSearchForm = document.getElementById('heroSearchForm');
+  const toggles = document.querySelectorAll('.search-toggle-btn');
+  const modal = document.getElementById('searchModal');
+  const closeBtn = document.getElementById('modalCloseBtn');
+  const input = document.getElementById('modalSearchInput');
+  const results = document.getElementById('modalResultsList');
+  const heroForm = document.getElementById('heroSearchForm');
+  const heroInput = document.getElementById('heroSearchInput');
+  if (!modal || !input || !results) return;
 
-  if (searchToggles && searchModal) {
-    searchToggles.forEach(btn => {
-      btn.addEventListener('click', () => {
-        searchModal.classList.add('active');
-        setTimeout(() => modalInput && modalInput.focus(), 100);
-      });
-    });
+  let lastFocus = null;
 
-    if (closeModalBtn) {
-      closeModalBtn.addEventListener('click', () => {
-        searchModal.classList.remove('active');
-      });
+  function open(query) {
+    lastFocus = document.activeElement;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (typeof query === 'string') input.value = query;
+    renderSearchResults(input.value, results);
+    setTimeout(() => input.focus(), 30);
+  }
+
+  function close() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  toggles.forEach((btn) => btn.addEventListener('click', () => open()));
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('active')) {
+      // "/" opens search, like many sites
+      if (e.key === '/' && !/^(input|textarea|select)$/i.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        open();
+      }
+      return;
     }
+    if (e.key === 'Escape') close();
+    // Keep keyboard focus inside the dialog
+    if (e.key === 'Tab') {
+      const focusable = modal.querySelectorAll('input, button, a[href]');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
-    searchModal.addEventListener('click', (e) => {
-      if (e.target === searchModal) {
-        searchModal.classList.remove('active');
-      }
-    });
+  input.addEventListener('input', () => renderSearchResults(input.value, results));
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && searchModal.classList.contains('active')) {
-        searchModal.classList.remove('active');
-      }
-    });
-  }
-
-  if (modalInput && resultsContainer) {
-    modalInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      renderSearchResults(q, resultsContainer);
-    });
-  }
-
-  if (heroSearchForm && heroSearchInput) {
-    heroSearchForm.addEventListener('submit', (e) => {
+  if (heroForm && heroInput) {
+    heroForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const query = heroSearchInput.value.trim();
-      if (searchModal) {
-        searchModal.classList.add('active');
-        if (modalInput) {
-          modalInput.value = query;
-          renderSearchResults(query.toLowerCase(), resultsContainer);
-        }
-      }
+      open(heroInput.value.trim());
     });
   }
 }
 
-function renderSearchResults(query, container) {
+function renderSearchResults(rawQuery, container) {
+  const query = String(rawQuery || '').toLowerCase().trim();
   if (!query) {
-    container.innerHTML = `
-      <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">
-        Type to search our reviews and comparisons...
-      </p>
-    `;
+    container.innerHTML = '<p class="search-empty">Start typing to search our reviews.</p>';
     return;
   }
 
-  const matches = REVIEWS_DATABASE.filter(item =>
+  const matches = REVIEWS_DATABASE.filter((item) =>
     [item.title, item.product, item.category, item.keywords, item.desc]
-      .some(field => String(field || '').toLowerCase().includes(query))
+      .some((field) => String(field || '').toLowerCase().includes(query))
   );
 
-  if (matches.length === 0) {
-    container.innerHTML = `
-      <div style="text-align: center; padding: 2.5rem 1rem;">
-        <p style="font-weight: 700; color: var(--dark-slate); font-size: 1.1rem;">No matching reviews found</p>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Try searching for "MacBook", "Cloudways", "SiteGround", or "Headphones".</p>
-      </div>
-    `;
+  if (!matches.length) {
+    container.innerHTML = '<div class="search-empty"><strong>No matching reviews</strong>Try “MacBook”, “headphones”, “keyboard” or “hosting”.</div>';
     return;
   }
 
-  container.innerHTML = matches.map(item => `
-    <a href="${escapeHtml(item.url)}" class="search-result-item" style="text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-light); padding: 0.9rem;">
-      <div>
-        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.2rem;">
-          <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--brand-blue); background: var(--brand-blue-light); padding: 0.15rem 0.5rem; border-radius: 4px;">${escapeHtml(item.category)}</span>
-          <strong style="font-size: 1rem; color: var(--dark-slate);">${escapeHtml(item.title)}</strong>
-        </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">${escapeHtml(item.desc)}</p>
-      </div>
-      <div style="display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; margin-left: 1rem;">
-        <span style="font-weight: 800; color: var(--accent-green-dark); background: var(--accent-green-light); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.85rem;">★ ${escapeHtml(item.score)}</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </div>
+  container.innerHTML = matches.map((item) => `
+    <a href="${escapeHtml(item.url)}" class="search-result">
+      <span>
+        <span class="search-result-cat">${escapeHtml(item.category)}</span>
+        <span class="search-result-title">${escapeHtml(item.title)}</span>
+        <span class="search-result-desc">${escapeHtml(item.desc)}</span>
+      </span>
+      ${item.score ? `<span class="score">${escapeHtml(item.score)}<small>/10</small></span>` : ''}
     </a>
   `).join('');
 }
 
 // ----------------------------------------------------
-// 4. Interactive Cloud Plan Finder Quiz
+// 3. Coupon copy
 // ----------------------------------------------------
+function initCouponCopy() {
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const code = btn.getAttribute('data-coupon');
+      if (!code) return;
+      const label = btn.textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast(`Code “${code}” copied`);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = label;
+          btn.classList.remove('copied');
+        }, 2500);
+      }).catch(() => showToast(`Code: ${code}`));
+    });
+  });
+}
+
+// ----------------------------------------------------
+// 4. Hosting plan finder
+// ----------------------------------------------------
+const QUIZ_RESULTS = {
+  cloudways: {
+    title: 'Cloudways Managed Cloud',
+    desc: 'Dedicated resources, NVMe storage and pay-as-you-go scaling, built for online stores and high-traffic sites.',
+    price: '$14.00',
+    note: '/mo, pay monthly, no lock-in',
+    href: '/reviews/cloudways-managed/',
+    cta: 'Read Cloudways review →'
+  },
+  growbig: {
+    title: 'SiteGround GrowBig',
+    desc: 'Google Cloud infrastructure, on-demand backups, staging and a free CDN. SiteGround recommends it for sites up to about 100,000 monthly visits.',
+    price: '$4.99',
+    note: '/mo intro price, renews higher',
+    href: '/reviews/siteground-cloud/',
+    cta: 'Read SiteGround review →'
+  },
+  startup: {
+    title: 'SiteGround StartUp',
+    desc: 'A good fit for blogs, portfolios and new projects: Google Cloud SSD storage, free daily backups, SSL and 24/7 support.',
+    price: '$2.99',
+    note: '/mo intro price, renews at $17.99/mo',
+    href: '/reviews/siteground-cloud/',
+    cta: 'Read SiteGround review →'
+  }
+};
+
 function initHostingQuiz() {
-  const quizButtons = document.querySelectorAll('.quiz-opt-btn');
-  const resultCard = document.getElementById('quizResultCard');
-  const resultTitle = document.getElementById('quizResultTitle');
-  const resultDesc = document.getElementById('quizResultDesc');
-  const resultPrice = document.getElementById('quizResultPrice');
-  const resultLink = document.getElementById('quizResultLink');
+  const buttons = document.querySelectorAll('.quiz-opt-btn');
+  const title = document.getElementById('quizResultTitle');
+  const desc = document.getElementById('quizResultDesc');
+  const price = document.getElementById('quizResultPrice');
+  const link = document.getElementById('quizResultLink');
+  if (!buttons.length || !title) return;
 
-  if (!quizButtons.length || !resultCard) return;
+  const state = { type: 'blog', traffic: 'medium' };
 
-  const quizState = {
-    type: 'blog',
-    traffic: 'medium'
-  };
-
-  quizButtons.forEach(btn => {
+  buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const step = btn.getAttribute('data-step');
-      const val = btn.getAttribute('data-val');
-
-      document.querySelectorAll(`.quiz-opt-btn[data-step="${step}"]`).forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-
-      quizState[step] = val;
-      computeQuizResult();
+      document.querySelectorAll(`.quiz-opt-btn[data-step="${step}"]`).forEach((b) => {
+        b.classList.toggle('selected', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      state[step] = btn.getAttribute('data-val');
+      render();
     });
   });
 
-  function computeQuizResult() {
-    resultCard.classList.add('active');
+  function render() {
+    let key = 'startup';
+    if (state.type === 'ecommerce' || state.type === 'community' || state.traffic === 'heavy') key = 'cloudways';
+    else if (state.type === 'business' || state.traffic === 'medium') key = 'growbig';
+    const r = QUIZ_RESULTS[key];
 
-    if (quizState.type === 'ecommerce' || quizState.traffic === 'heavy') {
-      resultTitle.textContent = 'Cloudways Managed Cloud Plan';
-      resultDesc.textContent = 'Dedicated IP, NVMe storage, isolated RAM, and pay-as-you-go scaling built for serious ecommerce stores and high-traffic SaaS sites.';
-      resultPrice.innerHTML = '$14.00 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="color:#10b981; font-size:0.85rem; font-weight:700;">(Zero Lock-in)</span>';
-      resultLink.href = '/reviews/cloudways-managed/';
-      resultLink.textContent = 'Read Cloudways Review →';
-    } else if (quizState.type === 'business' || quizState.traffic === 'medium') {
-      resultTitle.textContent = 'SiteGround GrowBig Managed Hosting (Editor’s Pick)';
-      resultDesc.textContent = 'Google Cloud SSD infrastructure, on-demand daily backups, Ultrafast PHP, free CDN, and unlimited SSL. SiteGround recommends it for sites up to about 100,000 monthly visits.';
-      resultPrice.innerHTML = '$4.99 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="font-size:0.8rem; color:var(--text-muted);">intro price, renews higher</span>';
-      resultLink.href = '/reviews/siteground-cloud/';
-      resultLink.textContent = 'Read SiteGround Review →';
-    } else {
-      resultTitle.textContent = 'SiteGround StartUp Hosting';
-      resultDesc.textContent = 'Ideal for personal blogs, portfolios, and new projects. Includes Google Cloud SSD storage, free daily backups, SSL, and 24/7 support.';
-      resultPrice.innerHTML = '$2.99 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="font-size:0.8rem; color:var(--text-muted);">intro price, renews at $17.99/mo</span>';
-      resultLink.href = '/reviews/siteground-cloud/';
-      resultLink.textContent = 'Read SiteGround Review →';
-    }
+    title.textContent = r.title;
+    desc.textContent = r.desc;
+    price.innerHTML = `${escapeHtml(r.price)}<small>${escapeHtml(r.note)}</small>`;
+    link.href = r.href;
+    link.textContent = r.cta;
   }
 }
 
-
 // ----------------------------------------------------
-// 6. Category Tab Filtering
+// 5. Category filter
 // ----------------------------------------------------
 function initCategoryFilter() {
-  const tabs = document.querySelectorAll('.category-tab-btn');
-  if (!tabs.length) return;
+  const buttons = document.querySelectorAll('.category-tab-btn');
+  if (!buttons.length) return;
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-
-      const filterCategory = tab.getAttribute('data-category');
-      const cards = document.querySelectorAll('.review-card');
-
-      cards.forEach(card => {
-        const cardCat = card.getAttribute('data-category');
-        if (filterCategory === 'all' || cardCat === filterCategory) {
-          card.style.display = 'flex';
-          card.style.animation = 'fadeIn 0.3s ease';
-        } else {
-          card.style.display = 'none';
-        }
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      const category = btn.getAttribute('data-category');
+      document.querySelectorAll('.review-card').forEach((card) => {
+        card.hidden = !(category === 'all' || card.getAttribute('data-category') === category);
       });
     });
   });
 }
-

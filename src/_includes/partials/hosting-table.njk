@@ -1,0 +1,47 @@
+{#- Hosting comparison table, built from src/_data/hosts.js -#}
+<p class="table-hint">Scroll sideways to see every column &rarr;</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Web hosting comparison">
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th scope="col">Provider</th>
+        <th scope="col">Rating</th>
+        <th scope="col">Infrastructure</th>
+        <th scope="col">Sites &amp; storage</th>
+        <th scope="col">Starting price</th>
+        <th scope="col"><span class="visually-hidden">Links</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for h in hosts %}
+      <tr id="{{ h.id }}"{% if loop.first %} class="is-top"{% endif %}>
+        <td>
+          <div class="provider">
+            <span class="rank">{{ loop.index }}</span>
+            <div>
+              <strong>{{ h.name }}</strong>
+              <span>{{ h.bestFor }}</span>
+            </div>
+          </div>
+        </td>
+        <td><span class="score">{{ h.score }}<small>/10</small></span></td>
+        <td>{{ h.infrastructure }}<span class="cell-note">{{ h.infraNote }}</span></td>
+        <td>{{ h.sites }}<span class="cell-note">{{ h.storage }}</span></td>
+        <td>
+          <span class="price-main">{{ h.price }}<small>/mo</small></span>
+          <span class="cell-note">{{ h.priceNote }}</span>
+        </td>
+        <td>
+          <div class="cell-actions">
+            <a href="{{ h.url }}" target="_blank" rel="noopener sponsored" class="btn btn-sm {{ 'btn-primary' if loop.first else 'btn-secondary' }}">Visit {{ h.name }}</a>
+            {%- if h.review %}
+            <a href="{{ h.review }}" class="text-link">Read our review</a>
+            {%- endif %}
+          </div>
+        </td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="table-foot">Intro prices usually apply to your first billing term only. Prices change often, so check each provider's site for current rates. Links to providers are affiliate links.</p>

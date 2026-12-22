@@ -1,0 +1,71 @@
+/**
+ * Web hosting providers shown in the comparison tables (homepage and /hosting.html).
+ * Prices change often: check each provider's pricing page before updating.
+ * `review` links to a full review page when one exists.
+ */
+module.exports = [
+  {
+    id: 'siteground',
+    name: 'SiteGround',
+    plan: 'StartUp / GrowBig',
+    bestFor: 'Best overall',
+    score: '9.6',
+    infrastructure: 'Google Cloud',
+    infraNote: 'SuperCacher + CDN',
+    sites: '1 – unlimited sites',
+    storage: '10GB – 20GB SSD',
+    perks: 'Free SSL, daily backups, CDN, email',
+    price: '$2.99',
+    priceNote: 'Renews at $17.99/mo',
+    url: 'https://www.siteground.com',
+    review: '/reviews/siteground-cloud/'
+  },
+  {
+    id: 'cloudways',
+    name: 'Cloudways',
+    plan: 'Managed Cloud',
+    bestFor: 'Best managed cloud',
+    score: '9.5',
+    infrastructure: 'DigitalOcean / AWS / GCP',
+    infraNote: 'Your choice of cloud',
+    sites: 'Unlimited sites',
+    storage: '25GB NVMe + dedicated RAM',
+    perks: 'Dedicated IP, staging, object caching',
+    price: '$14.00',
+    priceNote: 'Pay monthly, no lock-in',
+    url: 'https://www.cloudways.com',
+    review: '/reviews/cloudways-managed/'
+  },
+  {
+    id: 'kinsta',
+    name: 'Kinsta',
+    plan: 'Managed WordPress',
+    bestFor: 'Best for enterprise WordPress',
+    score: '9.3',
+    infrastructure: 'Google Cloud',
+    infraNote: 'Cloudflare edge network',
+    sites: 'Isolated container per site',
+    storage: '10GB SSD',
+    perks: 'Cloudflare integration, free migrations, APM',
+    price: '$30.00',
+    priceNote: 'Monthly billing',
+    url: 'https://kinsta.com',
+    review: ''
+  },
+  {
+    id: 'bluehost',
+    name: 'Bluehost',
+    plan: 'Basic / Choice Plus',
+    bestFor: 'Best budget starter',
+    score: '8.9',
+    infrastructure: 'Shared hosting',
+    infraNote: 'NVMe storage',
+    sites: '1 – 3 sites',
+    storage: '10GB – 40GB NVMe',
+    perks: 'Free domain (1st year), free SSL, CDN',
+    price: '$2.95',
+    priceNote: 'Renews at $11.99/mo',
+    url: 'https://www.bluehost.com',
+    review: ''
+  }
+];

@@ -24,145 +24,133 @@
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="/assets/logo.png">
 
-  <!-- Core CSS -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
   <link rel="stylesheet" href="/styles.css">
 
   <!-- Impact Universal Tracking Tag -->
   <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7849010-0df6-4272-acf3-c9745a084b071.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Reader Disclosure -->
-  <div class="affiliate-disclosure-banner">
+  <div class="disclosure-bar">
     <div class="container">
-      <span>{{ site.name }} is reader-supported. When you purchase through our links, we may earn an affiliate commission at no extra cost to you.</span>
-      <a href="/disclosure.html">How we review &amp; disclose &rarr;</a>
+      Reader-supported: we may earn a commission when you buy through our links, at no extra cost to you.<a href="/disclosure.html">How we review &amp; disclose</a>
     </div>
   </div>
 
-  <!-- Main Site Header -->
-  <header class="site-header" id="siteHeader">
+  <!-- Header -->
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="logo-link" aria-label="{{ site.name }} Homepage">
-        <img src="/assets/logo.png" alt="{{ site.name }} Logo" class="logo-img" width="48" height="48">
-        <div class="logo-text-group">
-          <span class="logo-title">SMART TECH <span>REVIEWS</span></span>
-          <span class="logo-tagline">Independent Reviews &bull; {{ site.year }}</span>
-        </div>
+      <a href="/" class="logo-link" aria-label="{{ site.name }} home">
+        <img src="/assets/logo.png" alt="" class="logo-img" width="36" height="36">
+        <span class="logo-text">
+          <span class="logo-title">Smart Tech Reviews</span>
+          <span class="logo-tagline">Independent reviews &middot; {{ site.year }}</span>
+        </span>
       </a>
 
-      <!-- Navigation Links -->
-      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+      <nav class="main-nav" id="mainNav" aria-label="Main">
         <ul class="nav-links">
           {%- for item in site.nav %}
           <li><a href="{{ item.url }}" class="nav-link{% if page.url == item.url %} active{% endif %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
           {%- endfor %}
         </ul>
-
-        <div class="nav-actions">
-          <button class="search-toggle-btn" type="button" aria-label="Search reviews">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <span>Search...</span>
-          </button>
-          <a href="{{ headerCta.url or '/gadgets.html' }}" class="btn btn-primary btn-sm">
-            {{ headerCta.text or 'Top Picks ' + site.year }}
-          </a>
-        </div>
+        <button class="search-toggle-btn" type="button" aria-haspopup="dialog" aria-controls="searchModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Search reviews</span>
+        </button>
       </nav>
 
-      <!-- Mobile Hamburger Button -->
-      <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mainNav">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <button class="mobile-menu-btn" id="mobileMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 {{ content | safe }}
   </main>
 
-  <!-- Site Footer -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="logo-link">
-            <img src="/assets/logo.png" alt="{{ site.name }}" width="44" height="44">
-            <span class="logo-title" style="font-size: 1.2rem;">SMART TECH <span>REVIEWS</span></span>
+            <img src="/assets/logo.png" alt="" class="logo-img" width="36" height="36">
+            <span class="logo-title">Smart Tech Reviews</span>
           </a>
-          <p>
-            Honest, research-based reviews of tech gear and web hosting. {{ site.tagline }}
-          </p>
+          <p>Honest, research-based reviews of tech gear and web hosting. {{ site.tagline }}</p>
         </div>
 
         <div class="footer-col">
-          <h5>Tech &amp; Hardware</h5>
+          <h2>Tech &amp; Gear</h2>
           <ul>
             {%- for r in reviews %}{% if not r.isHosting %}
             <li><a href="{{ r.url }}">{{ r.product }}</a></li>
             {%- endif %}{% endfor %}
-            <li><a href="/gadgets.html">All Gadget Reviews</a></li>
+            <li><a href="/gadgets.html">All gear reviews</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Cloud &amp; Web</h5>
+          <h2>Web Hosting</h2>
           <ul>
-            <li><a href="/hosting.html">Best Web Hosting Plans</a></li>
+            <li><a href="/hosting.html">Best web hosting {{ site.year }}</a></li>
             {%- for r in reviews %}{% if r.isHosting %}
-            <li><a href="{{ r.url }}">{{ r.product }} Review</a></li>
+            <li><a href="{{ r.url }}">{{ r.product }} review</a></li>
             {%- endif %}{% endfor %}
-            <li><a href="/hosting.html#guides">Hosting Buyer Guides</a></li>
+            <li><a href="/hosting.html#guides">Hosting buyer's advice</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>About &amp; Trust</h5>
+          <h2>About</h2>
           <ul>
-            <li><a href="/about.html">About {{ site.name }}</a></li>
-            <li><a href="/about.html#methodology">How We Review</a></li>
-            <li><a href="/disclosure.html">FTC Affiliate Disclosure</a></li>
-            <li><a href="/disclosure.html#privacy">Privacy Policy</a></li>
-            <li><a href="/about.html#contact">Contact Editorial Team</a></li>
+            <li><a href="/about.html">About us</a></li>
+            <li><a href="/about.html#methodology">How we review</a></li>
+            <li><a href="/disclosure.html">Affiliate disclosure</a></li>
+            <li><a href="/disclosure.html#privacy">Privacy</a></li>
+            <li><a href="/about.html#contact">Contact</a></li>
           </ul>
         </div>
       </div>
 
-      <!-- FTC Disclosure Box -->
-      <div class="footer-ftc-box">
-        <strong>Affiliate Disclaimer:</strong> {{ site.name }} participates in affiliate programs with technology retailers and hosting providers. This means we may earn a commission when you click on links and make a purchase, at absolutely no additional cost to you. Our reviews and rating scores are independent and are never dictated by affiliate partnerships.
-      </div>
+      <p class="footer-ftc">
+        <strong>Affiliate disclosure:</strong> {{ site.name }} participates in affiliate programs with technology retailers and hosting providers. We may earn a commission when you buy through our links, at no extra cost to you. Our reviews and ratings are independent and are never dictated by affiliate partnerships.
+      </p>
 
       <div class="footer-bottom">
-        <p>&copy; {{ site.year }} {{ site.name }}. All rights reserved. {{ site.tagline }}</p>
-        <p>Independent, research-based reviews.</p>
+        <p>&copy; {{ site.year }} {{ site.name }}. All rights reserved.</p>
+        <p>{{ site.tagline }}</p>
       </div>
     </div>
   </footer>
 
-  <!-- Search Modal -->
-  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search dialog">
+  <!-- Search -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search reviews">
     <div class="modal-content">
       <div class="modal-search-header">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" class="modal-search-input" id="modalSearchInput" placeholder="Type to search laptops, headphones, web hosting..." aria-label="Search reviews">
-        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close search">&times;</button>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" class="modal-search-input" id="modalSearchInput" placeholder="Search laptops, headphones, web hosting…" aria-label="Search reviews" autocomplete="off">
+        <button class="modal-close-btn" id="modalCloseBtn" type="button" aria-label="Close search">&times;</button>
       </div>
-      <div class="modal-results-list" id="modalResultsList">
-        <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">
-          Type to search our reviews and comparisons...
-        </p>
+      <div class="modal-results-list" id="modalResultsList" aria-live="polite">
+        <p class="search-empty">Start typing to search our reviews.</p>
       </div>
     </div>
   </div>
 
   <!-- Search index, built from content/reviews at build time -->
   <script id="searchIndex" type="application/json">{{ reviews | searchIndex | jsonScript | safe }}</script>
-
-  <!-- JavaScript -->
   <script src="/app.js"></script>
 </body>
 </html>
