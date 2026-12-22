@@ -80,17 +80,19 @@ A link entered in a review's "Affiliate Link" field in the CMS overrides the fil
 
 ## Deploying
 
-**Automatic:** every push to `main` (including reviews published in Decap CMS) runs the **Build & Deploy to Hostinger** GitHub Action (`.github/workflows/deploy.yml`), which builds the site and uploads `_site/`. Pushes that only change Markdown files or dev scripts are skipped. You can also start a deploy from the repository's **Actions** tab with **Run workflow**.
+**Automatic:** every push to `main` (including reviews published in Decap CMS) runs the **Build & Deploy to Hostinger** GitHub Action (`.github/workflows/deploy.yml`). It builds the site and commits the contents of `_site/` to the **`deploy` branch** (`scripts/publish-deploy-branch.sh`). Hostinger's Git integration is connected to that branch and pulls it into `public_html` whenever it changes. Pushes that only change Markdown files or dev scripts are skipped; you can also start a build from the **Actions** tab with **Run workflow**.
 
-The Action needs a repository secret named `HOSTINGER_API_TOKEN` (GitHub → Settings → Secrets and variables → Actions).
+Never edit the `deploy` branch by hand: it is overwritten from `main` on every build.
 
-**Manual:**
+GitHub doesn't upload to Hostinger directly because Hostinger's file server often times out for GitHub's runners.
+
+**Manual (emergency only):**
 
 ```bash
-npm run deploy       # builds, then uploads _site/ to Hostinger
+npm run deploy       # builds, then uploads _site/ to Hostinger over its API
 ```
 
-Locally, `deploy.js` reads `HOSTINGER_API_TOKEN` from a `.env` file. Deploys upload and overwrite files but never delete them, so remove retired files from `public_html` in Hostinger's File Manager.
+Locally, `deploy.js` reads `HOSTINGER_API_TOKEN` from a `.env` file. A manual upload is overwritten by the next Git deploy, so use it only if the automatic route is down.
 
 ---
 

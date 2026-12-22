@@ -1,7 +1,9 @@
 name: Build & Deploy to Hostinger
 
-# Rebuilds the Eleventy site and uploads _site/ to Hostinger whenever main changes,
-# including reviews published through Decap CMS (/admin), which commit to main.
+# Rebuilds the Eleventy site whenever main changes (including reviews published through
+# Decap CMS at /admin, which commit to main) and commits the built files to the `deploy`
+# branch. Hostinger's Git integration pulls that branch into public_html automatically.
+# (GitHub can't reliably upload to Hostinger directly: its file server often times out.)
 on:
   push:
     branches: [main]
@@ -20,12 +22,12 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write # to push the built site to the deploy branch
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -42,17 +44,5 @@ jobs:
       - name: Build site
         run: npm run build
 
-      # Hostinger's upload server sometimes doesn't answer GitHub's runners (uploads time out).
-      # Uploads overwrite files, so retrying is safe: up to 3 attempts, 60 seconds apart.
-      - name: Upload to Hostinger
-        run: |
-          for attempt in 1 2 3; do
-            if DEPLOY_ATTEMPT=$attempt DEPLOY_ATTEMPTS=3 node deploy.js; then exit 0; fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "Upload attempt $attempt failed; retrying in 60 seconds..."
-              sleep 60
-            fi
-          done
-          exit 1
-        env:
-          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+      - name: Publish to the deploy branch
+        run: bash scripts/publish-deploy-branch.sh _site deploy
