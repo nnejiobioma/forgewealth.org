@@ -2109,7 +2109,7 @@ img {
    ========================================================================== */
 .post-layout-grid {
   display: grid;
-  grid-template-columns: 1fr 380px;
+  grid-template-columns: minmax(0, 1fr) 380px;
   gap: 3rem;
   align-items: start;
 }
@@ -2285,7 +2285,7 @@ img {
 
 @media (max-width: 1024px) {
   .post-layout-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .post-sidebar {
@@ -2299,7 +2299,17 @@ img {
   }
 
   .post-pros-cons-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-sidebar .deal-price-block {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .post-sidebar .deal-price-main {
+    font-size: 1.5rem !important;
+    overflow-wrap: anywhere;
   }
 
   .post-bottom-cta {

@@ -1,0 +1,168 @@
+{%- set pageTitle = title or (site.name + ' | Independent Tech & Hosting Reviews (' + site.year + ')') -%}
+{%- set pageDescription = description or site.defaultDescription -%}
+{%- set canonicalUrl = page.url | absoluteUrl(site.url) -%}
+{%- set shareImage = (ogImage or site.defaultImage) | assetPath | absoluteUrl(site.url) -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ canonicalUrl }}">
+  {%- endif %}
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ ogTitle or pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  <meta property="og:image" content="{{ shareImage }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+
+  <!-- Core CSS -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Impact Universal Tracking Tag -->
+  <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7849010-0df6-4272-acf3-c9745a084b071.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
+</head>
+<body>
+
+  <!-- Reader Disclosure -->
+  <div class="affiliate-disclosure-banner">
+    <div class="container">
+      <span>{{ site.name }} is reader-supported. When you purchase through our links, we may earn an affiliate commission at no extra cost to you.</span>
+      <a href="/disclosure.html">How we review &amp; disclose &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Main Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="/" class="logo-link" aria-label="{{ site.name }} Homepage">
+        <img src="/assets/logo.png" alt="{{ site.name }} Logo" class="logo-img" width="48" height="48">
+        <div class="logo-text-group">
+          <span class="logo-title">SMART TECH <span>REVIEWS</span></span>
+          <span class="logo-tagline">Independent Reviews &bull; {{ site.year }}</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="main-nav" id="mainNav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          {%- for item in site.nav %}
+          <li><a href="{{ item.url }}" class="nav-link{% if page.url == item.url %} active{% endif %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+
+        <div class="nav-actions">
+          <button class="search-toggle-btn" type="button" aria-label="Search reviews">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Search...</span>
+          </button>
+          <a href="{{ headerCta.url or '/gadgets.html' }}" class="btn btn-primary btn-sm">
+            {{ headerCta.text or 'Top Picks ' + site.year }}
+          </a>
+        </div>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mainNav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+{{ content | safe }}
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="logo-link">
+            <img src="/assets/logo.png" alt="{{ site.name }}" width="44" height="44">
+            <span class="logo-title" style="font-size: 1.2rem;">SMART TECH <span>REVIEWS</span></span>
+          </a>
+          <p>
+            Honest, research-based reviews of tech gear and web hosting. {{ site.tagline }}
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Tech &amp; Hardware</h5>
+          <ul>
+            {%- for r in reviews %}{% if not r.isHosting %}
+            <li><a href="{{ r.url }}">{{ r.product }}</a></li>
+            {%- endif %}{% endfor %}
+            <li><a href="/gadgets.html">All Gadget Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Cloud &amp; Web</h5>
+          <ul>
+            <li><a href="/hosting.html">Best Web Hosting Plans</a></li>
+            {%- for r in reviews %}{% if r.isHosting %}
+            <li><a href="{{ r.url }}">{{ r.product }} Review</a></li>
+            {%- endif %}{% endfor %}
+            <li><a href="/hosting.html#guides">Hosting Buyer Guides</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>About &amp; Trust</h5>
+          <ul>
+            <li><a href="/about.html">About {{ site.name }}</a></li>
+            <li><a href="/about.html#methodology">How We Review</a></li>
+            <li><a href="/disclosure.html">FTC Affiliate Disclosure</a></li>
+            <li><a href="/disclosure.html#privacy">Privacy Policy</a></li>
+            <li><a href="/about.html#contact">Contact Editorial Team</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FTC Disclosure Box -->
+      <div class="footer-ftc-box">
+        <strong>Affiliate Disclaimer:</strong> {{ site.name }} participates in affiliate programs with technology retailers and hosting providers. This means we may earn a commission when you click on links and make a purchase, at absolutely no additional cost to you. Our reviews and rating scores are independent and are never dictated by affiliate partnerships.
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {{ site.year }} {{ site.name }}. All rights reserved. {{ site.tagline }}</p>
+        <p>Independent, research-based reviews.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search dialog">
+    <div class="modal-content">
+      <div class="modal-search-header">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brand-blue)" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" class="modal-search-input" id="modalSearchInput" placeholder="Type to search laptops, headphones, web hosting..." aria-label="Search reviews">
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close search">&times;</button>
+      </div>
+      <div class="modal-results-list" id="modalResultsList">
+        <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">
+          Type to search our reviews and comparisons...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search index, built from content/reviews at build time -->
+  <script id="searchIndex" type="application/json">{{ reviews | searchIndex | jsonScript | safe }}</script>
+
+  <!-- JavaScript -->
+  <script src="/app.js"></script>
+</body>
+</html>

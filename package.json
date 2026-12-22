@@ -1,0 +1,15 @@
+{
+  "name": "forgewealth-org",
+  "private": true,
+  "description": "Smart Tech Reviews static site (Eleventy)",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=3000",
+    "preview": "node serve.js",
+    "deploy": "eleventy && node deploy.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "markdown-it": "^14.3.4"
+  }
+}

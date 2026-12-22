@@ -1,0 +1,171 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: reviews
+  size: 1
+  alias: review
+permalink: "/reviews/{{ review.slug }}/"
+ogType: article
+---
+{%- set affiliateUrl = review.affiliate_url or '#' -%}
+{%- set ctaText = review.cta_text or 'Check Current Price →' -%}
+    <!-- Structured data: editorial product review -->
+    <script type="application/ld+json">{{ review | reviewSchema(site, page.url) | jsonScript | safe }}</script>
+
+    <!-- Review Hero -->
+    <section class="hero-section" style="padding: 4rem 0 3.5rem;">
+      <div class="container">
+        <nav class="hero-badge-row" aria-label="Breadcrumb">
+          <a href="/" style="color: #a1a1aa; font-family: var(--font-mono); font-size: 0.78rem;">&larr; All Reviews</a>
+          <span class="badge-pill badge-pill-blue">{{ review.categoryLabel }}</span>
+          <span class="badge-pill badge-pill-green">{{ review.badge or "Editor's Pick" }}</span>
+        </nav>
+
+        <h1 class="hero-title" style="max-width: 920px; margin-bottom: 1rem;">{{ review.title }}</h1>
+
+        <p class="hero-description" style="max-width: 780px; margin-bottom: 1.5rem;">{{ review.summary }}</p>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; color: #a1a1aa; font-family: var(--font-mono);">
+          <span>By <strong style="color: #ffffff;">{{ site.name }} Editorial Team</strong></span>
+          {%- if review.score %}
+          <span>&bull;</span>
+          <span>Our Rating: <strong style="color: #6ee7b7;">{{ review.score }} / 10</strong></span>
+          {%- endif %}
+          <span>&bull;</span>
+          <span>Updated {{ site.year }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Review Content -->
+    <section class="section" style="padding-top: 3.5rem;">
+      <div class="container">
+        <div class="post-layout-grid">
+          <!-- Left Column: Full Review -->
+          <article class="post-main-col">
+            <img src="{{ review.thumbnail | assetPath }}" alt="{{ review.product }}" class="post-featured-image">
+
+            <!-- Editor Verdict Box -->
+            <div class="post-verdict-box">
+              <span class="post-verdict-label">Our Verdict</span>
+              <h2 style="margin-bottom: 0.5rem; font-size: clamp(1.25rem, 1.4vw + 0.3rem, 1.65rem);">{{ review.product }}: Our Verdict</h2>
+              <p style="color: var(--text-muted); margin: 0;">{{ review.summary }}</p>
+            </div>
+
+            <!-- How We Reviewed This -->
+            <p class="review-method-note">
+              <strong>How we reviewed this:</strong> This review is based on research: manufacturer specifications, independent test results from established publications, and owner feedback. We didn't test this product ourselves. <a href="/about.html#methodology">How we review</a>
+            </p>
+
+            <!-- Pros & Cons Grid -->
+            {%- if review.pros.length or review.cons.length %}
+            <div class="post-pros-cons-grid">
+              <div class="post-pros-box">
+                <h4>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  What We Like (Pros)
+                </h4>
+                <ul>
+                  {%- for p in review.pros %}
+                  <li><span style="color:var(--accent-green);font-weight:700;">✓</span> <span>{{ p }}</span></li>
+                  {%- endfor %}
+                </ul>
+              </div>
+              <div class="post-cons-box">
+                <h4>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  Watch Out For (Cons)
+                </h4>
+                <ul>
+                  {%- for c in review.cons %}
+                  <li><span style="color:var(--accent-red);font-weight:700;">✗</span> <span>{{ c }}</span></li>
+                  {%- endfor %}
+                </ul>
+              </div>
+            </div>
+            {%- endif %}
+
+            <!-- Review Body (Markdown from the CMS) -->
+            <div class="post-body-content">
+              {{ (review.body or review.summary) | markdown | safe }}
+            </div>
+
+            <!-- Bottom Conversion Banner -->
+            <div class="post-bottom-cta">
+              <div>
+                <span class="badge-pill badge-pill-green" style="margin-bottom: 0.6rem;">Where to Buy</span>
+                <h3>Check the Current Price on {{ review.product }}</h3>
+                <p>{% if review.price %}From {{ review.price }} at the time of writing. Prices change often, so check the retailer for the current price.{% else %}Check the retailer for the current price.{% endif %}</p>
+              </div>
+              <a href="{{ affiliateUrl }}" target="_blank" rel="noopener sponsored" class="btn btn-green btn-lg">{{ ctaText }}</a>
+            </div>
+          </article>
+
+          <!-- Right Sticky Sidebar -->
+          <aside class="post-sidebar">
+            <div class="featured-deal-card" style="box-shadow: var(--shadow-lg);">
+              <span class="deal-card-badge">{{ review.badge or "Editor's Pick" }}</span>
+
+              <div class="deal-card-header" style="margin-top: 0.5rem;">
+                <div class="deal-brand">
+                  <div class="deal-brand-logo" aria-hidden="true">{{ review.product.slice(0, 2) | upper }}</div>
+                  <div class="deal-brand-meta">
+                    <h4 style="font-size: 1.05rem;">{{ review.product }}</h4>
+                    <p>{{ review.categoryLabel }}</p>
+                  </div>
+                </div>
+                {%- if review.score %}
+                <div class="deal-score-badge">
+                  <strong>{{ review.score }}</strong>
+                  <span>Score</span>
+                </div>
+                {%- endif %}
+              </div>
+
+              <div class="deal-price-block">
+                <div class="deal-pricing-left">
+                  {%- if review.original_price %}
+                  <span class="deal-price-strike">{{ review.original_price }}</span>
+                  {%- endif %}
+                  <span class="deal-price-main" style="font-size: 1.85rem;">{{ review.price or 'Check price' }}</span>
+                </div>
+                <span class="deal-discount-pill">Current price</span>
+              </div>
+
+              {%- if review.coupon_code and review.coupon_code | trim %}
+              <div class="deal-coupon-box" style="display: flex;">
+                <div class="coupon-info">
+                  <span class="coupon-label">Promo Code</span>
+                  <span class="coupon-code-text">{{ review.coupon_code | trim }}</span>
+                </div>
+                <button class="copy-btn" data-coupon="{{ review.coupon_code | trim }}" type="button">
+                  Copy Code
+                </button>
+              </div>
+              {%- endif %}
+
+              <a href="{{ affiliateUrl }}" target="_blank" rel="noopener sponsored" class="btn btn-primary" style="width: 100%; margin-bottom: 0.85rem;">{{ ctaText }}</a>
+
+              <p style="font-size: 0.76rem; color: var(--text-light); text-align: center; margin: 0;">
+                Affiliate link: we may earn a commission at no extra cost to you.
+              </p>
+            </div>
+
+            <!-- More Reviews -->
+            <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.5rem;">
+              <h4 style="font-size: 1rem; margin-bottom: 1rem;">More Reviews</h4>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                {%- for item in reviews | relatedReviews(review, 4) %}
+                <a href="{{ item.url }}" style="display:flex;align-items:center;justify-content:space-between;padding:0.65rem 0.8rem;border-radius:var(--radius-md);background:var(--bg-primary);border:1px solid var(--border-subtle);color:var(--dark-slate);font-size:0.88rem;font-weight:600;">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:0.5rem;">{{ item.product }}</span>
+                  {%- if item.score %}
+                  <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-green-dark);flex-shrink:0;">★ {{ item.score }}</span>
+                  {%- endif %}
+                </a>
+                {%- endfor %}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>

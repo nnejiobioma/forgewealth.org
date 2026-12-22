@@ -20,3 +20,6 @@ yarn-error.log*
 .env
 .env.*
 
+
+# Eleventy build output
+_site/

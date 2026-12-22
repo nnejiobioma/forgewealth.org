@@ -1,0 +1,22 @@
+---
+permalink: /post.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Redirecting… | {{ site.name }}</title>
+  <script>
+    // Old review links were /post.html?slug=…; send them to /reviews/<slug>/
+    (function () {
+      var slug = new URLSearchParams(location.search).get('slug') || '';
+      location.replace(/^[a-z0-9-]+$/.test(slug) ? '/reviews/' + slug + '/' : '/');
+    })();
+  </script>
+</head>
+<body>
+  <p>This page has moved. <a href="/">Go to Smart Tech Reviews</a>.</p>
+</body>
+</html>

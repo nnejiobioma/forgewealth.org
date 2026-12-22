@@ -14,7 +14,7 @@ collections:
   - name: "reviews"
     label: "Landing Pages & Review Posts"
     label_singular: "Landing Page Post"
-    description: "Create full affiliate landing pages and review posts. Once published, your post automatically appears on the site and gets its own dedicated landing page at /post.html?slug=your-post-slug"
+    description: "Create review posts. Each post gets its own page at /reviews/your-post-slug/ and appears on the homepage and in search after the site is rebuilt and deployed."
     folder: "content/reviews"
     create: true
     slug: "{{slug}}"
@@ -23,6 +23,7 @@ collections:
       preview: true
     fields:
       - { label: "Landing Page Headline / Title", name: "title", widget: "string", hint: "e.g. Apple MacBook Pro 14-Inch: The Ultimate Creator Workhorse" }
+      - { label: "Product Name", name: "product", widget: "string", required: false, hint: "Short product or brand name, e.g. Sony WH-1000XM5. Used in the sidebar, buy button and search results." }
       - { label: "Category", name: "category", widget: "select", options: [
           { label: "Laptops & PCs", value: "laptops" },
           { label: "Audio & Headphones", value: "audio" },

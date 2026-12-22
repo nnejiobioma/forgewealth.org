@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}{% if item.url and not item.data.noindex and not item.data.review %}
+  <url>
+    <loc>{{ item.url | absoluteUrl(site.url) }}</loc>
+  </url>
+{%- endif %}{% endfor %}
+{%- for r in reviews %}
+  <url>
+    <loc>{{ r.url | absoluteUrl(site.url) }}</loc>
+  </url>
+{%- endfor %}
+</urlset>

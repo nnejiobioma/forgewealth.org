@@ -130,22 +130,19 @@ async function deploy() {
 
   console.log(`[2] Credentials received. Uploading site files to public_html...`);
 
-  // Repo files that are for development only and must not be published (paths relative to the repo root)
-  const DEV_ONLY_FILES = new Set([
-    'deploy.js',
-    'hostinger-cli.js',
-    'serve.js',
-    'audit-responsive.js',
-    'README.md'
-  ]);
+  // Only the Eleventy build output is published. Build first with `npm run build` (or use `npm run deploy`).
+  const BUILD_DIR = path.join(__dirname, '_site');
+  if (!fs.existsSync(path.join(BUILD_DIR, 'index.html'))) {
+    throw new Error('No build found in _site/. Run `npm run build` first, or deploy with `npm run deploy`.');
+  }
 
-  // Recursively collect all project files, excluding hidden files, secrets and dev-only files
+  // Recursively collect all built files, skipping hidden files
   function getFiles(dir, base = '') {
     let results = [];
     const list = fs.readdirSync(dir);
     for (const item of list) {
       const relPath = base ? `${base}/${item}` : item;
-      if (item.startsWith('.') || item === 'node_modules' || DEV_ONLY_FILES.has(relPath)) continue;
+      if (item.startsWith('.')) continue;
       const fullPath = path.join(dir, item);
       const stat = fs.statSync(fullPath);
       if (stat.isDirectory()) {
@@ -157,7 +154,7 @@ async function deploy() {
     return results;
   }
 
-  const filesToUpload = getFiles(__dirname);
+  const filesToUpload = getFiles(BUILD_DIR);
 
   for (const f of filesToUpload) {
     process.stdout.write(`Uploading ${f.rel}... `);

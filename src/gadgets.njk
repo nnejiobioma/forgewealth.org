@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+title: "Tech & Gadget Reviews 2026: Laptops, Audio, Desk Accessories | Smart Tech Reviews"
+description: "Discover hands-on reviews of top gadgets, creator laptops, noise-cancelling headphones, mechanical keyboards, and desk tech. Compare specs, pros and cons, and current prices."
+permalink: /gadgets.html
+headerCta:
+  text: "Hardware Picks"
+  url: "#featured-gadgets"
+---
+    <!-- Gadgets Hero -->
+    <section class="hero-section" style="padding: 4rem 0 3.5rem;">
+      <div class="container" style="text-align: center; max-width: 820px;">
+        <div class="hero-badge-row" style="justify-content: center;">
+          <span class="badge-pill badge-pill-blue">Hardware Buying Guides</span>
+          <span class="badge-pill badge-pill-green">Research-Based</span>
+        </div>
+        <h1 class="hero-title" style="margin-bottom: 1rem;">Gear Worth Buying: <span class="highlight">Laptops, Audio &amp; Desk Tech</span></h1>
+        <p class="hero-description" style="margin: 0 auto;">
+          We compare specs, independent test results and long-term owner feedback so you can invest in gear that lasts, and know its trade-offs before you buy.
+        </p>
+      </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <section class="section" id="featured-gadgets" style="padding-top: 3.5rem;">
+      <div class="container">
+        <!-- Grid of Gadget Reviews -->
+        <div class="cards-grid">
+          {%- for r in reviews %}{% if not r.isHosting %}
+          {% include "partials/review-card.njk" %}
+          {%- endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Cloud Infrastructure Cross-Promotion Section -->
+    <section class="section section-light">
+      <div class="container" style="text-align: center; max-width: 780px;">
+        <span class="section-tag">Need Cloud Infrastructure For Your Project?</span>
+        <h2>Compare Our Top-Rated Cloud &amp; Web Hosts</h2>
+        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+          Compare infrastructure, features and real renewal prices across SiteGround, Cloudways, Kinsta and Bluehost.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <a href="/hosting.html" class="btn btn-primary btn-lg">
+            Compare Cloud Providers &rarr;
+          </a>
+          <a href="/about.html#methodology" class="btn btn-secondary btn-lg">
+            How We Review
+          </a>
+        </div>
+      </div>
+    </section>
