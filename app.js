@@ -5,7 +5,7 @@
  * - Automatic CMS Sync (loads local JSONs + live GitHub repo posts from /admin)
  * - Search Filter & Modal
  * - 1-Click Affiliate Coupon Copy & Toast Notification
- * - Interactive Cloud Plan Finder Quiz & Savings Calculator
+ * - Interactive Hosting Plan Finder Quiz
  * - Category Tab Filtering & Mobile Menu
  */
 
@@ -75,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSearch();
   initCouponCopy();
   initHostingQuiz();
-  initSavingsCalculator();
   initCategoryFilter();
   initDynamicCMSPosts();
   initPostPage();
@@ -175,7 +174,7 @@ async function initPostPage() {
     accessories: 'Accessories & Desk',
     hosting: 'Cloud & Hosting',
     software: 'Software & SaaS',
-    deals: 'Verified Deal'
+    deals: 'Deals'
   };
   const catLabel = categoryLabels[data.category] || data.category || 'Review';
 
@@ -184,7 +183,7 @@ async function initPostPage() {
   if (metaDesc && data.summary) metaDesc.setAttribute('content', data.summary);
 
   document.getElementById('postCategoryBadge').textContent = catLabel;
-  document.getElementById('postAwardBadge').textContent = data.badge || 'Verified Lab Pick';
+  document.getElementById('postAwardBadge').textContent = data.badge || 'Editor\'s Pick';
   postTitleEl.textContent = data.title;
   document.getElementById('postSummary').textContent = data.summary || '';
   document.getElementById('postHeroScore').textContent = `${data.score || '9.5'} / 10`;
@@ -196,7 +195,7 @@ async function initPostPage() {
   }
 
   const shortTitle = data.title.split(':')[0];
-  document.getElementById('postVerdictTitle').textContent = `${shortTitle} — Lab Verdict`;
+  document.getElementById('postVerdictTitle').textContent = `${shortTitle}: Our Verdict`;
   document.getElementById('postVerdictSummary').textContent = data.summary || '';
 
   // Pros & Cons
@@ -219,7 +218,9 @@ async function initPostPage() {
   const targetUrl = data.affiliate_url || '#';
   const ctaLabel = data.cta_text || 'Claim Deal / Check Best Price →';
   document.getElementById('postBottomTitle').textContent = `Get the Best Price on ${shortTitle}`;
-  document.getElementById('postBottomPriceText').textContent = `Starts at ${data.price || 'Verified Partner Pricing'} — tested & recommended by our lab.`;
+  document.getElementById('postBottomPriceText').textContent = data.price
+    ? `From ${data.price} at the time of writing. Prices change often, so check the retailer for the current price.`
+    : 'Check the retailer for the current price.';
   const bottomBtn = document.getElementById('postBottomCtaBtn');
   if (bottomBtn) {
     bottomBtn.href = targetUrl;
@@ -399,10 +400,11 @@ function initCouponCopy() {
   copyButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const code = btn.getAttribute('data-coupon') || 'STRDEAL';
-      
+      const code = btn.getAttribute('data-coupon');
+      if (!code) return;
+
       navigator.clipboard.writeText(code).then(() => {
-        showToast(`Coupon "${code}" copied! Redirecting to deal...`);
+        showToast(`Coupon "${code}" copied.`);
         btn.textContent = 'Copied!';
         btn.style.backgroundColor = '#10b981';
         btn.style.borderColor = '#10b981';
@@ -414,13 +416,6 @@ function initCouponCopy() {
           btn.style.borderColor = '';
           btn.style.color = '';
         }, 3000);
-
-        const affiliateUrl = btn.getAttribute('data-target-url');
-        if (affiliateUrl && affiliateUrl !== '#') {
-          setTimeout(() => {
-            window.open(affiliateUrl, '_blank', 'noopener,noreferrer');
-          }, 800);
-        }
       }).catch(() => {
         showToast(`Coupon code: ${code}`);
       });
@@ -510,7 +505,7 @@ function renderSearchResults(query, container) {
   if (!query) {
     container.innerHTML = `
       <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">
-        Type to search 150+ reviews, comparisons, deals and tech gadgets...
+        Type to search our reviews and comparisons...
       </p>
     `;
     return;
@@ -591,57 +586,20 @@ function initHostingQuiz() {
       resultLink.textContent = 'Read Cloudways Review →';
     } else if (quizState.type === 'business' || quizState.traffic === 'medium') {
       resultTitle.textContent = 'SiteGround GrowBig Managed Hosting (Editor’s Pick)';
-      resultDesc.textContent = 'Google Cloud SSD infrastructure, on-demand daily backups, Ultrafast PHP, free CDN, and unlimited SSL. Handles up to 100,000 monthly visits.';
-      resultPrice.innerHTML = '$4.99 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="color:#10b981; font-size:0.85rem; font-weight:700;">(Save 82%)</span>';
+      resultDesc.textContent = 'Google Cloud SSD infrastructure, on-demand daily backups, Ultrafast PHP, free CDN, and unlimited SSL. SiteGround recommends it for sites up to about 100,000 monthly visits.';
+      resultPrice.innerHTML = '$4.99 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="font-size:0.8rem; color:var(--text-muted);">intro price, renews higher</span>';
       resultLink.href = 'post.html?slug=siteground-cloud';
-      resultLink.textContent = 'Claim SiteGround Deal →';
+      resultLink.textContent = 'Read SiteGround Review →';
     } else {
       resultTitle.textContent = 'SiteGround StartUp Hosting';
       resultDesc.textContent = 'Ideal for personal blogs, portfolios, and new projects. Includes Google Cloud SSD storage, free daily backups, SSL, and 24/7 support.';
-      resultPrice.innerHTML = '$2.99 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="color:#10b981; font-size:0.85rem; font-weight:700;">(Save 83%)</span>';
+      resultPrice.innerHTML = '$2.99 <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted);">/month</span> <span style="font-size:0.8rem; color:var(--text-muted);">intro price, renews at $17.99/mo</span>';
       resultLink.href = 'post.html?slug=siteground-cloud';
-      resultLink.textContent = 'Claim StartUp Deal →';
+      resultLink.textContent = 'Read SiteGround Review →';
     }
   }
 }
 
-// ----------------------------------------------------
-// 5. Cloud Hosting Savings & TCO Calculator
-// ----------------------------------------------------
-function initSavingsCalculator() {
-  const yearsSlider = document.getElementById('calcYearsSlider');
-  const yearsVal = document.getElementById('calcYearsVal');
-  const sitesSlider = document.getElementById('calcSitesSlider');
-  const sitesVal = document.getElementById('calcSitesVal');
-  const savingsDisplay = document.getElementById('calcSavingsTotal');
-  const promoTotal = document.getElementById('calcPromoTotal');
-  const competitorTotal = document.getElementById('calcCompetitorTotal');
-
-  if (!yearsSlider || !savingsDisplay) return;
-
-  function updateCalc() {
-    const years = parseInt(yearsSlider.value, 10);
-    const sites = parseInt(sitesSlider.value, 10);
-
-    if (yearsVal) yearsVal.textContent = `${years} Year${years > 1 ? 's' : ''}`;
-    if (sitesVal) sitesVal.textContent = `${sites} Website${sites > 1 ? 's' : ''}`;
-
-    const competitorMonthly = 12.99 + (sites > 5 ? 10 : 0);
-    const promoMonthly = 2.99;
-
-    const competitorSum = Math.round(competitorMonthly * 12 * years);
-    const promoSum = Math.round(promoMonthly * 12 * years);
-    const totalSavings = competitorSum - promoSum;
-
-    savingsDisplay.textContent = `$${totalSavings.toLocaleString()}`;
-    if (promoTotal) promoTotal.textContent = `$${promoSum.toLocaleString()}`;
-    if (competitorTotal) competitorTotal.textContent = `$${competitorSum.toLocaleString()}`;
-  }
-
-  yearsSlider.addEventListener('input', updateCalc);
-  sitesSlider.addEventListener('input', updateCalc);
-  updateCalc();
-}
 
 // ----------------------------------------------------
 // 6. Category Tab Filtering
@@ -671,14 +629,3 @@ function initCategoryFilter() {
   });
 }
 
-// ----------------------------------------------------
-// 7. Newsletter Mock
-// ----------------------------------------------------
-window.handleNewsletterSubmit = function(e) {
-  e.preventDefault();
-  const input = e.target.querySelector('input[type="email"]');
-  if (input && input.value) {
-    showToast(`Subscribed! Check ${input.value} for secret discount codes.`);
-    input.value = '';
-  }
-};

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="pageMetaTitle">Review &amp; Landing Page | Smart Tech Reviews</title>
-  <meta name="description" id="pageMetaDesc" content="In-depth lab review, benchmark test results, pros & cons, and verified deals.">
+  <meta name="description" id="pageMetaDesc" content="In-depth, research-based review with pros, cons and current pricing.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
 
@@ -13,24 +13,11 @@
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
-  <aside class="announcement-bar" aria-label="Special promotion">
-    <div class="container">
-      <span class="announcement-tag">Lab Verified Deals</span>
-      <span id="topBannerText">2026 Tech &amp; Cloud Hardware Drops: Save up to <strong>83% OFF</strong> Top-Rated Gear &amp; Hosting</span>
-      <span style="opacity: 0.5;">|</span>
-      <span>Promo Code: <strong id="topBannerCoupon" style="color: #6ee7b7; font-family: var(--font-mono);">STRDEAL</strong></span>
-      <a href="gadgets.html" id="topBannerLink" class="announcement-link">
-        Explore Top Picks &rarr;
-      </a>
-    </div>
-  </aside>
-
   <!-- Reader Disclosure -->
   <div class="affiliate-disclosure-banner">
     <div class="container">
       <span>Smart Tech Reviews is reader-supported. When you purchase through our links, we may earn an affiliate commission at no extra cost to you.</span>
-      <a href="disclosure.html">Learn how we test &amp; disclose &rarr;</a>
+      <a href="disclosure.html">How we review &amp; disclose &rarr;</a>
     </div>
   </div>
 
@@ -41,7 +28,7 @@
         <img src="assets/logo.png" alt="Smart Tech Reviews" class="logo-img" width="48" height="48">
         <div class="logo-text-group">
           <span class="logo-title">SMART TECH <span>REVIEWS</span></span>
-          <span class="logo-tagline">Independent Lab &bull; 2026</span>
+          <span class="logo-tagline">Independent Reviews &bull; 2026</span>
         </div>
       </a>
       <nav class="main-nav" id="mainNav">
@@ -49,14 +36,14 @@
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="gadgets.html" class="nav-link">Tech &amp; Gadgets</a></li>
           <li><a href="hosting.html" class="nav-link">Cloud &amp; Hosting</a></li>
-          <li><a href="about.html" class="nav-link">About &amp; Lab</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
         </ul>
         <div class="nav-actions">
           <button class="search-toggle-btn" type="button" aria-label="Search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             <span>Search...</span>
           </button>
-          <a href="admin/index.html" class="btn btn-secondary btn-sm">+ New Post</a>
+          <a href="gadgets.html" class="btn btn-primary btn-sm">Top Picks 2026</a>
         </div>
       </nav>
       <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Open mobile menu">
@@ -72,7 +59,7 @@
         <div class="hero-badge-row">
           <a href="index.html" style="color: #a1a1aa; font-family: var(--font-mono); font-size: 0.78rem;">&larr; All Reviews</a>
           <span class="badge-pill badge-pill-blue" id="postCategoryBadge">Review</span>
-          <span class="badge-pill badge-pill-green" id="postAwardBadge">Verified Lab Pick</span>
+          <span class="badge-pill badge-pill-green" id="postAwardBadge">Editor's Pick</span>
         </div>
 
         <h1 class="hero-title" id="postTitle" style="max-width: 920px; margin-bottom: 1rem;">
@@ -80,15 +67,15 @@
         </h1>
 
         <p class="hero-description" id="postSummary" style="max-width: 780px; margin-bottom: 1.5rem;">
-          Please wait while we load the full benchmark report and verified deals.
+          Please wait while we load the full review.
         </p>
 
         <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; color: #a1a1aa; font-family: var(--font-mono);">
-          <span>By <strong style="color: #ffffff;">STR Benchmark Lab</strong></span>
+          <span>By <strong style="color: #ffffff;">Smart Tech Reviews Editorial Team</strong></span>
           <span>&bull;</span>
-          <span>Lab Rating: <strong id="postHeroScore" style="color: #6ee7b7;">9.5 / 10</strong></span>
+          <span>Our Rating: <strong id="postHeroScore" style="color: #6ee7b7;">9.5 / 10</strong></span>
           <span>&bull;</span>
-          <span>Verified 2026 Edition</span>
+          <span>Updated 2026</span>
         </div>
       </div>
     </section>
@@ -103,10 +90,15 @@
 
             <!-- Editor Verdict Box -->
             <div class="post-verdict-box">
-              <span class="post-verdict-label">STR Lab Verdict</span>
+              <span class="post-verdict-label">Our Verdict</span>
               <h3 id="postVerdictTitle" style="margin-bottom: 0.5rem;">Why It Stands Out</h3>
               <p id="postVerdictSummary" style="color: var(--text-muted); margin: 0;"></p>
             </div>
+
+            <!-- How We Reviewed This -->
+            <p class="review-method-note">
+              <strong>How we reviewed this:</strong> This review is based on research: manufacturer specifications, independent test results from established publications, and owner feedback. We didn't test this product ourselves. <a href="about.html#methodology">How we review</a>
+            </p>
 
             <!-- Pros & Cons Grid -->
             <div class="post-pros-cons-grid" id="postProsConsSection">
@@ -132,7 +124,7 @@
             <!-- Bottom Conversion Banner -->
             <div class="post-bottom-cta">
               <div>
-                <span class="badge-pill badge-pill-green" style="margin-bottom: 0.6rem;">Verified Best Price</span>
+                <span class="badge-pill badge-pill-green" style="margin-bottom: 0.6rem;">Where to Buy</span>
                 <h3 id="postBottomTitle">Ready to Claim This Deal?</h3>
                 <p id="postBottomPriceText">Check live availability and partner discounts today.</p>
               </div>
@@ -152,7 +144,7 @@
                   <div class="deal-brand-logo" id="sidebarLogo">★</div>
                   <div class="deal-brand-meta">
                     <h4 id="sidebarTitle" style="font-size: 1.05rem;">Featured Offer</h4>
-                    <p id="sidebarCategory">Verified Partner</p>
+                    <p id="sidebarCategory">Review</p>
                   </div>
                 </div>
                 <div class="deal-score-badge">
@@ -166,16 +158,16 @@
                   <span class="deal-price-strike" id="sidebarOriginalPrice"></span>
                   <span class="deal-price-main" id="sidebarPrice" style="font-size: 1.85rem;">$0.00</span>
                 </div>
-                <span class="deal-discount-pill">Verified</span>
+                <span class="deal-discount-pill" id="sidebarPricePill">Current price</span>
               </div>
 
               <!-- Optional Coupon Box -->
               <div class="deal-coupon-box" id="sidebarCouponBox" style="display: none;">
                 <div class="coupon-info">
-                  <span class="coupon-label">Exclusive Promo Code</span>
-                  <span class="coupon-code-text" id="sidebarCouponCode">STRDEAL</span>
+                  <span class="coupon-label">Promo Code</span>
+                  <span class="coupon-code-text" id="sidebarCouponCode"></span>
                 </div>
-                <button class="copy-btn" id="sidebarCopyBtn" data-coupon="STRDEAL" type="button">
+                <button class="copy-btn" id="sidebarCopyBtn" data-coupon="" type="button">
                   Copy Code
                 </button>
               </div>
@@ -185,13 +177,13 @@
               </a>
 
               <p style="font-size: 0.76rem; color: var(--text-light); text-align: center; margin: 0;">
-                ✓ Direct verified partner link &bull; Reader-supported
+                Affiliate link: we may earn a commission at no extra cost to you.
               </p>
             </div>
 
             <!-- More Landing Pages Box -->
             <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.5rem;">
-              <h4 style="font-size: 1rem; margin-bottom: 1rem;">More Landing Pages &amp; Reviews</h4>
+              <h4 style="font-size: 1rem; margin-bottom: 1rem;">More Reviews</h4>
               <div id="relatedPostsList" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
             </div>
           </aside>
@@ -220,7 +212,7 @@
       </div>
       <div class="modal-results-list" id="modalResultsList">
         <p style="text-align: center; color: var(--text-muted); padding: 2rem 0;">
-          Type to search 150+ reviews, comparisons, deals and tech gadgets...
+          Type to search our reviews and comparisons...
         </p>
       </div>
     </div>

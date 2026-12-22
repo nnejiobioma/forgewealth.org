@@ -8,15 +8,15 @@
   "coupon_code": "",
   "badge": "Best Mechanical Keyboard",
   "thumbnail": "assets/tech-gear.jpg",
-  "summary": "Full CNC machined aluminum body, double-gasket acoustic mounting, hot-swappable switches, and seamless Mac/Windows switching.",
+  "summary": "A fully assembled, CNC-machined aluminum keyboard with a double-gasket mount, hot-swappable switches and easy Mac/Windows switching. Owners say it feels like a custom build.",
   "pros": [
-    "Exceptional typing feel and deep, cushioned acoustic signature",
+    "Gasket-mounted aluminum build that owners praise for its cushioned, quiet sound",
     "Browser-based QMK/VIA key remapping & macro support",
-    "Multi-device Bluetooth 5.1 (3 devices) + wired 1000Hz USB-C"
+    "Bluetooth 5.1 (up to 3 devices) plus wired USB-C"
   ],
   "cons": [
     "Heavy 1.7kg CNC metal chassis best suited for a stationary desk",
     "Battery life drops when south-facing RGB backlighting is set to max"
   ],
-  "body": "## Custom-Grade Mechanical Engineering Out of the Box\n\nBuilding a custom aluminum mechanical keyboard used to require sourcing separate group-buy kits, stabilizers, and switches. The **Keychron Q1 Pro** delivers a fully assembled, 6063 CNC-machined aluminum 75% keyboard with wireless connectivity.\n\n### Double-Gasket Mount & Acoustics\n\nInstead of screwing the switch plate rigidly into the metal case, Keychron uses silicone gaskets between the top and bottom housing. Every keystroke has a subtle, cushioned flex with zero metallic ping.\n\n> With PCB-mounted screw-in stabilizers and double-shot KSA profile PBT keycaps, the Q1 Pro feels and sounds like a $400 custom build right out of the box.\n\n### Hot-Swappable & Fully Programmable\n\nWant to try tactile, linear, or silent switches later? The hot-swap sockets support any 3-pin or 5-pin Cherry MX-style mechanical switch with zero soldering required. Plus, VIA web configuration lets you remap any key or rotary encoder knob in seconds."
+  "body": "## A Custom-Style Mechanical Keyboard, Fully Assembled\n\nBuilding a custom aluminum mechanical keyboard used to mean sourcing a kit, stabilizers and switches separately. The **Keychron Q1 Pro** arrives as a fully assembled, CNC-machined 6063 aluminum 75% keyboard with wireless connectivity.\n\n### Double-Gasket Mount & Sound\n\nInstead of screwing the switch plate rigidly into the case, Keychron uses silicone gaskets between the top and bottom housing. The result, according to owners and enthusiast reviewers, is a softer, more cushioned keystroke and a deeper sound without metallic ping.\n\n> With screw-in stabilizers and double-shot PBT keycaps, the Q1 Pro is often compared favorably with custom builds that cost far more.\n\n### Hot-Swappable & Fully Programmable\n\nWant to try tactile, linear or silent switches later? The hot-swap sockets accept 3-pin and 5-pin MX-style switches with no soldering. VIA web configuration lets you remap any key or the rotary knob in seconds.\n\n### Who Should Buy This?\n\n* **Writers & developers** who type all day and want a premium feel.\n* **Mac & Windows users** who switch between machines.\n* **Skip it if** you need a keyboard to carry around. At about 1.7kg, it belongs on a desk."
 }

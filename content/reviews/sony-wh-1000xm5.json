@@ -8,15 +8,15 @@
   "coupon_code": "",
   "badge": "Best Noise Cancelling",
   "thumbnail": "assets/tech-gear.jpg",
-  "summary": "Two processors controlling eight microphones isolate subway rumbles and office chatter better than almost any competitor.",
+  "summary": "Two processors and eight microphones deliver noise cancellation that independent reviewers consistently rank among the best available, with all-day comfort and 30-hour battery life.",
   "pros": [
-    "Superb multi-point Bluetooth 5.2 pairing across two devices",
-    "30-hour battery life with 3-minute USB-PD fast charge for 3 hours playback",
-    "Ultra-lightweight 250g synthetic leather headband for all-day comfort"
+    "Multi-point Bluetooth 5.2 pairing across two devices",
+    "Sony-rated 30-hour battery life; a 3-minute charge gives about 3 hours of playback",
+    "Lightweight (about 250g) design for all-day comfort"
   ],
   "cons": [
     "Non-folding headband requires a slightly larger carrying case",
     "No official IP water or sweat resistance rating"
   ],
-  "body": "## Lab-Tested Acoustic Isolation & Sound Quality\n\nThe **Sony WH-1000XM5** pairs Sony's Integrated Processor V1 with the HD Noise Canceling Processor QN1 to sample and cancel ambient noise across both low-frequency cabin drone and mid-to-high frequency human speech.\n\n### Active Noise Cancellation & Call Clarity\n\nUsing four beamforming microphones and an AI-trained noise reduction algorithm (trained on over 500 million voice samples), the WH-1000XM5 isolates your voice during outdoor wind and busy coffee shop calls better than any over-ear headphone we have tested.\n\n> In our pink-noise attenuation chamber, the WH-1000XM5 reduced ambient office chatter in the 400Hz–2kHz band by 34dB—a massive leap over previous-generation ANC headphones.\n\n### Soundstage & LDAC Hi-Res Audio\n\nThe custom 30mm carbon fiber dome driver produces tight, controlled sub-bass and crisp vocal separation. With Sony's companion app, a 5-band EQ with Clear Bass lets you tune the signature from warm consumer tuning to a flat studio reference curve."
+  "body": "## Noise Cancellation & Sound Quality\n\nThe **Sony WH-1000XM5** pairs Sony's Integrated Processor V1 with the HD Noise Canceling Processor QN1 to cancel both low-frequency drone (planes, trains) and mid-frequency sounds like office chatter. In independent ANC measurements and side-by-side reviews, it consistently places among the best over-ear headphones available.\n\n### Call Quality\n\nSony uses four beamforming microphones for calls, plus a noise-reduction algorithm it says was trained on over 500 million voice samples. Reviewers widely rate its call quality as excellent for over-ear headphones, including in windy and noisy settings.\n\n### Sound & Customization\n\nThe 30mm carbon fiber composite drivers are tuned for a warm, consumer-friendly sound with solid bass. Sony's companion app adds a 5-band EQ with Clear Bass, so you can adjust it toward a flatter, more neutral profile. LDAC is supported for higher-quality wireless audio on compatible Android phones.\n\n### Who Should Buy This?\n\n* **Frequent flyers & commuters** who want top-tier noise cancellation.\n* **Remote workers** who spend hours on calls.\n* **Skip it if** you need a compact folding design or sweat resistance for workouts."
 }
