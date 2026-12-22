@@ -1,6 +1,6 @@
 {
-  "title": "Apple MacBook Pro 14-Inch: The Ultimate Creator Workhorse",
-  "product": "Apple MacBook Pro 14-inch",
+  "title": "Apple MacBook Pro 14-Inch (M6) Review: The Creator Workhorse, Now Pricier",
+  "product": "Apple MacBook Pro 14-inch (M6)",
   "category": "laptops",
   "score": "9.1",
   "price": "$1,999.00",
@@ -9,15 +9,74 @@
   "coupon_code": "",
   "badge": "Top Creator Pick",
   "thumbnail": "assets/gear-laptop.jpg",
-  "summary": "Class-leading power efficiency, a brilliant Liquid Retina XDR screen and Apple-rated battery life of up to 22 hours make the MacBook Pro 14 the laptop to beat for creators and developers.",
+  "summary": "Apple's M6 chip, a bright Liquid Retina XDR display and Apple-rated battery life of up to 24 hours keep the 14-inch MacBook Pro the laptop to beat for creators and developers. Just know it now starts at $1,999.",
   "pros": [
-    "Excellent battery life (Apple-rated up to 22 hours) with quiet thermals",
-    "Liquid Retina XDR mini-LED display rated at up to 1,600 nits peak HDR",
-    "Full port selection: MagSafe 3, HDMI, SDXC slot & 3x Thunderbolt"
+    "Apple-rated up to 24 hours of video streaming (16 hours wireless web)",
+    "Liquid Retina XDR display rated 1,000 nits sustained and 1,600 nits peak HDR, with 120Hz ProMotion",
+    "Full port selection: three Thunderbolt 4, HDMI, SDXC slot, MagSafe 3 and a headphone jack"
   ],
   "cons": [
-    "Expensive RAM & SSD upgrade tiers at checkout",
-    "Memory and storage are not user-upgradeable after purchase"
+    "Starting price is now $1,999, though 1TB of storage comes standard",
+    "Base M6 chip tops out at 32GB of memory; heavier workloads need a Pro or Max model",
+    "Memory and storage cannot be upgraded after purchase"
   ],
-  "body": "## Why the MacBook Pro 14 Is Our Top Laptop Pick\n\nWhether you are compiling large codebases, color-grading video or running local AI models, the **Apple MacBook Pro 14-inch** delivers sustained desktop-class performance without needing to stay plugged in. Independent reviews consistently rank it at or near the top for performance per watt.\n\n### Display & Design\n\nThe **Liquid Retina XDR display** uses mini-LED local dimming. Apple rates it at 1,000 nits sustained full-screen and 1,600 nits peak HDR brightness, with ProMotion adaptive refresh up to 120Hz for smooth scrolling and timeline scrubbing.\n\n### Battery Life & Thermals\n\nApple rates battery life at up to 22 hours of video playback, depending on configuration. Independent battery tests regularly put it well ahead of comparable Windows creator laptops. Owners and reviewers also note that the fans stay quiet or off during everyday work like coding, browsing and photo editing.\n\n### Who Should Buy This?\n\n* **Software engineers & developers** running containers, local VMs and multi-monitor setups.\n* **Video editors & photographers** who rely on accurate P3 wide color.\n* **Remote professionals** who want a laptop that lasts a long flight.\n* **Skip it if** you need to upgrade RAM or storage later. Both are fixed at purchase."
+  "body": "## Why the MacBook Pro 14 Is Still Our Top Laptop Pick\n\nWhether you are compiling large codebases, color-grading video or running local AI models, the **14-inch MacBook Pro with M6** is built for sustained work away from a power outlet. Apple released it on November 6, 2026, replacing the M5 model as the entry point to the MacBook Pro line.\n\n### Performance\n\nThe base **M6 chip** has a 12-core CPU and a 12-core GPU, with 16GB of unified memory as standard (configurable up to 32GB). Apple says it delivers up to 30 percent faster graphics and up to 25 percent faster AI workloads than the M5, and up to 1.3x faster Xcode builds and Blender renders. For anyone coming from an M1, Apple claims up to 11x faster graphics. These are Apple's figures from its own testing; treat them as a ceiling rather than what you'll see in every app.\n\n### Display & Design\n\nThe **Liquid Retina XDR display** measures 14.2 inches at 3024 by 1964 pixels. Apple rates it at 1,000 nits sustained full-screen and 1,600 nits peak for HDR content, with ProMotion adaptive refresh up to 120Hz for smooth scrolling and timeline scrubbing. A nano-texture finish that cuts glare is available as an option. The laptop weighs 1.55 kg (3.4 lb) and comes in space black or silver.\n\n### Battery Life & Charging\n\nApple rates the M6 model at up to **24 hours of video streaming** and up to 16 hours of wireless web browsing from its 72.4Wh battery. It ships with a 70W adapter; with a 96W or higher adapter, Apple says it reaches 50 percent charge in about 30 minutes.\n\n### Ports & Connectivity\n\nYou get three Thunderbolt 4 ports, HDMI, an SDXC card slot, MagSafe 3 and a 3.5mm headphone jack, so most creators can skip the dongles. It drives up to two external displays and adds Wi-Fi 7 and Bluetooth 6.\n\n### The Catch: Price\n\nThe 14-inch MacBook Pro now starts at **$1,999**, a big step up for an entry model. The upside is that 1TB of storage is now standard. Memory and storage are still fixed at purchase, so buy the configuration you'll need in three years, not today.\n\n### Who Should Buy This?\n\n* **Software engineers & developers** running containers, local VMs and multi-monitor setups.\n* **Video editors & photographers** who want an accurate, bright HDR display and an SD card slot.\n* **Remote professionals** who want a laptop that lasts a long flight.\n* **M1 and Intel Mac owners** ready for a major upgrade.\n* **Skip it if** you own an M5 MacBook Pro, need more than 32GB of memory (look at Pro or Max models), or want to upgrade RAM or storage later.",
+  "updated": "December 2026",
+  "verdict": "The best all-round laptop for creative and development work, as long as $1,999 fits your budget. If you own an M5 model, Apple's own figures suggest the upgrade isn't worth it yet.",
+  "specs": [
+    {
+      "label": "Chip",
+      "value": "Apple M6: 12-core CPU, 12-core GPU"
+    },
+    {
+      "label": "Memory",
+      "value": "16GB standard, up to 32GB"
+    },
+    {
+      "label": "Storage",
+      "value": "1TB, 2TB or 4TB SSD"
+    },
+    {
+      "label": "Display",
+      "value": "14.2-inch Liquid Retina XDR, 3024 x 1964, up to 120Hz ProMotion"
+    },
+    {
+      "label": "Brightness",
+      "value": "1,000 nits sustained, 1,600 nits peak (HDR)"
+    },
+    {
+      "label": "Battery (Apple-rated)",
+      "value": "Up to 24 hours video streaming, 16 hours wireless web"
+    },
+    {
+      "label": "Ports",
+      "value": "3x Thunderbolt 4, HDMI, SDXC, MagSafe 3, headphone jack"
+    },
+    {
+      "label": "Wireless",
+      "value": "Wi-Fi 7, Bluetooth 6"
+    },
+    {
+      "label": "Weight",
+      "value": "1.55 kg (3.4 lb)"
+    },
+    {
+      "label": "Price",
+      "value": "From $1,999 (US); released November 6, 2026"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I upgrade from an M5 MacBook Pro?",
+      "answer": "Probably not. Apple's own comparisons put the M6 up to 1.3x faster than the 14-inch M5 in tasks like Xcode builds and Blender renders, and up to 30 percent faster in graphics. That's a solid step, but not enough to justify replacing a one-year-old laptop."
+    },
+    {
+      "question": "Is it worth upgrading from an M1 MacBook?",
+      "answer": "Yes, if you do creative or development work. Apple says the M6 is up to 11x faster in graphics and up to 13x faster in AI tasks than the M1, and you also gain a brighter display, longer rated battery life, Wi-Fi 7 and 1TB of storage as standard."
+    },
+    {
+      "question": "Which charger do I need for fast charging?",
+      "answer": "The M6 model ships with a 70W USB-C adapter. Apple says a 96W or higher adapter, such as its 96W Power Adapter, charges it to 50 percent in about 30 minutes."
+    }
+  ]
 }

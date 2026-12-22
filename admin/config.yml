@@ -50,7 +50,7 @@ collections:
         name: "specs"
         widget: "list"
         required: false
-        hint: "Shown as a table. Use manufacturer figures and say so, e.g. Battery: Up to 22 hours (Apple-rated)."
+        hint: "Shown as a table. Use manufacturer figures and say so, e.g. Battery: Up to 24 hours (Apple-rated)."
         fields:
           - { label: "Spec", name: "label", widget: "string" }
           - { label: "Value", name: "value", widget: "string" }

@@ -1,5 +1,5 @@
 {
-  "title": "Sony WH-1000XM5: The Gold Standard for Active Noise Cancellation",
+  "title": "Sony WH-1000XM5 Review: Still Excellent Noise Cancelling, Now for Less",
   "product": "Sony WH-1000XM5",
   "category": "audio",
   "score": "8.8",
@@ -7,9 +7,9 @@
   "original_price": "",
   "affiliate_url": "",
   "coupon_code": "",
-  "badge": "Best Noise Cancelling",
+  "badge": "Best Value Noise Cancelling",
   "thumbnail": "assets/gear-headphones.jpg",
-  "summary": "Two processors and eight microphones deliver noise cancellation that independent reviewers consistently rank among the best available, with all-day comfort and 30-hour battery life.",
+  "summary": "Sony's previous flagship still delivers noise cancellation that reviewers rank among the best, with 30-hour battery life and a light, comfortable build. The newer WH-1000XM6 folds and has a faster processor, but the XM5 often sells for far less.",
   "pros": [
     "Multi-point Bluetooth 5.2 pairing across two devices",
     "Sony-rated 30-hour battery life; a 3-minute charge gives about 3 hours of playback",
@@ -17,7 +17,20 @@
   ],
   "cons": [
     "Non-folding headband requires a slightly larger carrying case",
-    "No official IP water or sweat resistance rating"
+    "No official IP water or sweat resistance rating",
+    "Replaced by the WH-1000XM6, which folds and has a faster noise-cancelling processor"
   ],
-  "body": "## Noise Cancellation & Sound Quality\n\nThe **Sony WH-1000XM5** pairs Sony's Integrated Processor V1 with the HD Noise Canceling Processor QN1 to cancel both low-frequency drone (planes, trains) and mid-frequency sounds like office chatter. In independent ANC measurements and side-by-side reviews, it consistently places among the best over-ear headphones available.\n\n### Call Quality\n\nSony uses four beamforming microphones for calls, plus a noise-reduction algorithm it says was trained on over 500 million voice samples. Reviewers widely rate its call quality as excellent for over-ear headphones, including in windy and noisy settings.\n\n### Sound & Customization\n\nThe 30mm carbon fiber composite drivers are tuned for a warm, consumer-friendly sound with solid bass. Sony's companion app adds a 5-band EQ with Clear Bass, so you can adjust it toward a flatter, more neutral profile. LDAC is supported for higher-quality wireless audio on compatible Android phones.\n\n### Who Should Buy This?\n\n* **Frequent flyers & commuters** who want top-tier noise cancellation.\n* **Remote workers** who spend hours on calls.\n* **Skip it if** you need a compact folding design or sweat resistance for workouts."
+  "body": "## Noise Cancellation & Sound Quality\n\nThe **Sony WH-1000XM5** pairs Sony's Integrated Processor V1 with the HD Noise Canceling Processor QN1 to cancel both low-frequency drone (planes, trains) and mid-frequency sounds like office chatter. In independent ANC measurements and side-by-side reviews, it consistently places among the best over-ear headphones available.\n\n### Call Quality\n\nSony uses four beamforming microphones for calls, plus a noise-reduction algorithm it says was trained on over 500 million voice samples. Reviewers widely rate its call quality as excellent for over-ear headphones, including in windy and noisy settings.\n\n### Sound & Customization\n\nThe 30mm carbon fiber composite drivers are tuned for a warm, consumer-friendly sound with solid bass. Sony's companion app adds a 5-band EQ with Clear Bass, so you can adjust it toward a flatter, more neutral profile. LDAC is supported for higher-quality wireless audio on compatible Android phones.\n\n### WH-1000XM5 vs WH-1000XM6\n\nSony launched the **WH-1000XM6** in May 2025 at $449.99. It brings back a **folding design**, uses a new QN3 noise-cancelling processor that Sony says is seven times faster than the XM5's, and adds more microphones for noise cancelling. Rated battery life with noise cancelling on stays at about 30 hours, and the two weigh about the same.\n\nThat leaves the XM5 as the value choice. If you can find it well below the XM6's price, as it often is now, you still get noise cancellation, call quality and battery life that reviewers rank near the top of the category.\n\n### Who Should Buy This?\n\n* **Frequent flyers & commuters** who want top-tier noise cancellation without paying flagship prices.\n* **Remote workers** who spend hours on calls.\n* **Skip it if** you need a compact folding design (consider the XM6) or sweat resistance for workouts.",
+  "updated": "December 2026",
+  "verdict": "Still one of the best noise-cancelling headphones you can buy, and a better value than the newer XM6 whenever it's discounted. Pay more for the XM6 only if you want a folding design.",
+  "faq": [
+    {
+      "question": "Should I buy the WH-1000XM5 or the WH-1000XM6?",
+      "answer": "Buy the XM6 if you want a headband that folds into a smaller case and Sony's latest noise-cancelling processor. Buy the XM5 if you find it well below the XM6's price: its noise cancelling, call quality and 30-hour battery life are still excellent."
+    },
+    {
+      "question": "Is the WH-1000XM5 still sold?",
+      "answer": "Yes. It remains widely available from major retailers, often at a steep discount from its $399.99 list price since the XM6 launched."
+    }
+  ]
 }

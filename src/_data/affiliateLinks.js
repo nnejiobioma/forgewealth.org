@@ -18,7 +18,7 @@ module.exports = {
   bluehost: 'https://www.bluehost.com/',
 
   // Tech & gear
-  'macbook-pro-14': 'https://www.amazon.com/s?k=Apple+MacBook+Pro+14-inch',
+  'macbook-pro-14': 'https://www.amazon.com/s?k=Apple+MacBook+Pro+14-inch+M6',
   'sony-wh-1000xm5': 'https://www.amazon.com/s?k=Sony+WH-1000XM5',
   'anker-prime-20000': 'https://www.amazon.com/s?k=Anker+Prime+Power+Bank+20000mAh+200W',
   'keychron-q1-pro': 'https://www.keychron.com/search?q=Q1+Pro'
