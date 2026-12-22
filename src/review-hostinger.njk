@@ -1,0 +1,20 @@
+---
+permalink: /review-hostinger.html
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Redirecting… | {{ site.name }}</title>
+  {#- An old Hostinger review from the first version of the site lived here.
+      It was replaced; send anyone with the old link to the hosting comparison. #}
+  <link rel="canonical" href="{{ '/hosting.html' | absoluteUrl(site.url) }}">
+  <meta http-equiv="refresh" content="0; url=/hosting.html">
+  <script>location.replace('/hosting.html');</script>
+</head>
+<body>
+  <p>This page has moved. <a href="/hosting.html">Compare web hosting providers</a>.</p>
+</body>
+</html>
