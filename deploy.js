@@ -169,7 +169,7 @@ async function deploy() {
       console.log('✓ Success');
     } catch (err) {
       console.log(`✗ Error: ${err.message}`);
-      failed.push(f.rel);
+      failed.push(`${f.rel} (${err.message})`);
     }
   }
 
@@ -182,5 +182,10 @@ async function deploy() {
 
 deploy().catch(err => {
   console.error('Deployment error:', err.message);
+  // In GitHub Actions, also surface the error as an annotation on the run summary
+  if (process.env.GITHUB_ACTIONS) {
+    const msg = String(err.message).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+    console.log(`::error title=Deploy failed::${msg}`);
+  }
   process.exitCode = 1;
 });
