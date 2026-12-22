@@ -94,7 +94,7 @@ function initMobileMenu() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 820 && mainNav.classList.contains('active')) setOpen(false);
+    if (window.innerWidth > 1023 && mainNav.classList.contains('active')) setOpen(false);
   });
 }
 

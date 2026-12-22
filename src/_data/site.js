@@ -10,6 +10,7 @@ module.exports = {
     { label: 'Home', url: '/' },
     { label: 'Tech & Gadgets', url: '/gadgets.html' },
     { label: 'Cloud & Hosting', url: '/hosting.html' },
+    { label: 'All Reviews', url: '/reviews/' },
     { label: 'About', url: '/about.html' }
   ]
 };

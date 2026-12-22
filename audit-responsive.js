@@ -25,6 +25,7 @@ const PAGES = [
   { name: 'Hosting Hub', url: 'http://127.0.0.1:3000/hosting.html' },
   { name: 'Tech & Gadgets', url: 'http://127.0.0.1:3000/gadgets.html' },
   { name: 'About', url: 'http://127.0.0.1:3000/about.html' },
+  { name: 'All Reviews', url: 'http://127.0.0.1:3000/reviews/' },
   { name: 'Review Page', url: 'http://127.0.0.1:3000/reviews/siteground-cloud/' },
   { name: 'Affiliate Disclosure', url: 'http://127.0.0.1:3000/disclosure.html' }
 ];

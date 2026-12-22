@@ -74,6 +74,18 @@ module.exports = function (eleventyConfig) {
     return picks;
   });
 
+  // Categories that have reviews, with counts, for filter buttons
+  eleventyConfig.addFilter('reviewCategories', (reviews, order = ['laptops', 'audio', 'accessories', 'hosting']) => {
+    const counts = new Map();
+    for (const r of reviews || []) {
+      const c = counts.get(r.category) || { key: r.category, label: r.categoryShort, count: 0 };
+      c.count += 1;
+      counts.set(r.category, c);
+    }
+    const rank = (k) => (order.indexOf(k) === -1 ? order.length : order.indexOf(k));
+    return [...counts.values()].sort((a, b) => rank(a.key) - rank(b.key));
+  });
+
   // Other reviews for the sidebar: same category first, then highest rated
   eleventyConfig.addFilter('relatedReviews', (reviews, current, limit = 4) => {
     const others = (reviews || []).filter((r) => r.slug !== current.slug);

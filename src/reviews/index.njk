@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+title: "All Reviews: Laptops, Audio, Accessories & Web Hosting | Smart Tech Reviews"
+description: "Every Smart Tech Reviews review in one place: creator laptops, headphones, desk accessories and web hosting, ranked by score with honest pros, cons and real pricing."
+permalink: /reviews/
+---
+{%- set categories = reviews | reviewCategories %}
+    <header class="page-head">
+      <div class="container">
+        <span class="eyebrow">All reviews</span>
+        <h1>Every review, ranked by score</h1>
+        <p class="lede">{{ reviews | length }} research-based reviews across tech gear and web hosting. Each one covers who it's for, who should skip it and what it really costs.</p>
+      </div>
+    </header>
+
+    <section class="section" id="all-reviews">
+      <div class="container">
+        <div class="filter-bar" aria-label="Filter reviews by category">
+          <button class="filter-btn category-tab-btn active" data-category="all" type="button" aria-pressed="true">All ({{ reviews | length }})</button>
+          {%- for c in categories %}
+          <button class="filter-btn category-tab-btn" data-category="{{ c.key }}" type="button" aria-pressed="false">{{ c.label }} ({{ c.count }})</button>
+          {%- endfor %}
+        </div>
+
+        <div class="cards-grid">
+          {%- for r in reviews %}
+          {% include "partials/review-card.njk" %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="promo">
+          <div>
+            <span class="eyebrow">How we review</span>
+            <h2>Research-based, with nothing hidden</h2>
+            <p>We compare specifications, independent test results and owner feedback. We don't test products ourselves, and we tell you when a link earns us a commission.</p>
+          </div>
+          <div class="actions">
+            <a href="/about.html#methodology" class="btn btn-primary">Our methodology &rarr;</a>
+            <a href="/disclosure.html" class="btn btn-secondary">Affiliate disclosure</a>
+          </div>
+        </div>
+      </div>
+    </section>
