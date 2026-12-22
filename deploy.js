@@ -118,6 +118,32 @@ function uploadTusFile(uploadBaseUrl, authKey, restAuthKey, relativePath, localF
   });
 }
 
+// Network errors (timeouts, refused connections) often have an empty message: fall back to their code
+function describeError(err) {
+  if (!err) return 'unknown error';
+  if (err.message) return err.message;
+  if (err.code) return err.code;
+  if (Array.isArray(err.errors) && err.errors.length) {
+    return err.errors.map((e) => e.code || e.message).filter(Boolean).join(', ') || 'network error';
+  }
+  return String(err);
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Retry an upload a couple of times so a brief network hiccup doesn't fail the whole deploy
+async function uploadWithRetry(creds, f, attempts = 3) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await uploadTusFile(creds.url, creds.auth_key, creds.rest_auth_key, f.rel, f.local);
+    } catch (err) {
+      if (attempt >= attempts) throw err;
+      process.stdout.write(`(retry ${attempt}: ${describeError(err)}) `);
+      await sleep(2000 * attempt);
+    }
+  }
+}
+
 async function deploy() {
   if (!TOKEN) {
     throw new Error('HOSTINGER_API_TOKEN is not set. Add it to .env (local) or the repository secrets (GitHub Actions).');
@@ -165,11 +191,11 @@ async function deploy() {
   for (const f of filesToUpload) {
     process.stdout.write(`Uploading ${f.rel}... `);
     try {
-      await uploadTusFile(creds.url, creds.auth_key, creds.rest_auth_key, f.rel, f.local);
+      await uploadWithRetry(creds, f);
       console.log('✓ Success');
     } catch (err) {
-      console.log(`✗ Error: ${err.message}`);
-      failed.push(`${f.rel} (${err.message})`);
+      console.log(`✗ Error: ${describeError(err)}`);
+      failed.push(`${f.rel} (${describeError(err)})`);
     }
   }
 
@@ -181,10 +207,10 @@ async function deploy() {
 }
 
 deploy().catch(err => {
-  console.error('Deployment error:', err.message);
+  console.error('Deployment error:', describeError(err));
   // In GitHub Actions, also surface the error as an annotation on the run summary
   if (process.env.GITHUB_ACTIONS) {
-    const msg = String(err.message).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+    const msg = String(describeError(err)).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
     console.log(`::error title=Deploy failed::${msg}`);
   }
   process.exitCode = 1;
