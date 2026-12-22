@@ -41,7 +41,7 @@ module.exports = function (eleventyConfig) {
 
   // Make CMS image paths ("assets/x.jpg") root-relative; leave absolute URLs alone
   eleventyConfig.addFilter('assetPath', (p) => {
-    if (!p) return '/assets/tech-gear.jpg';
+    if (!p) return '/assets/gear-desk.jpg';
     if (/^(https?:)?\/\//i.test(p) || p.startsWith('/')) return p;
     return '/' + p;
   });
