@@ -130,14 +130,23 @@ async function deploy() {
 
   console.log(`[2] Credentials received. Uploading site files to public_html...`);
 
-  // Recursively collect all project files, excluding hidden files and system secrets
+  // Repo files that are for development only and must not be published (paths relative to the repo root)
+  const DEV_ONLY_FILES = new Set([
+    'deploy.js',
+    'hostinger-cli.js',
+    'serve.js',
+    'audit-responsive.js',
+    'README.md'
+  ]);
+
+  // Recursively collect all project files, excluding hidden files, secrets and dev-only files
   function getFiles(dir, base = '') {
     let results = [];
     const list = fs.readdirSync(dir);
     for (const item of list) {
-      if (item.startsWith('.') || item === 'node_modules' || item === 'deploy.js' || item === 'hostinger-cli.js') continue;
-      const fullPath = path.join(dir, item);
       const relPath = base ? `${base}/${item}` : item;
+      if (item.startsWith('.') || item === 'node_modules' || DEV_ONLY_FILES.has(relPath)) continue;
+      const fullPath = path.join(dir, item);
       const stat = fs.statSync(fullPath);
       if (stat.isDirectory()) {
         results = results.concat(getFiles(fullPath, relPath));
