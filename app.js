@@ -229,7 +229,7 @@ const QUIZ_RESULTS = {
     title: 'SiteGround GrowBig',
     desc: 'Google Cloud infrastructure, on-demand backups, staging and a free CDN. SiteGround recommends it for sites up to about 100,000 monthly visits.',
     price: '$4.99',
-    note: '/mo intro price, renews higher',
+    note: '/mo intro price, renews at $29.99/mo',
     href: '/reviews/siteground-cloud/',
     cta: 'Read SiteGround review →'
   },

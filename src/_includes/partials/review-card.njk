@@ -13,7 +13,7 @@
     <h3 class="review-card-title"><a href="{{ r.url }}">{{ r.title }}</a></h3>
     <p class="review-card-summary">{{ r.summary }}</p>
     <div class="review-card-footer">
-      <span class="card-price"><span>{{ 'From' if r.isHosting else 'Price' }}</span>{{ r.price or 'See retailer' }}</span>
+      <span class="card-price"><span>{{ 'From' if r.isHosting else 'List price' }}</span>{{ r.price or 'See retailer' }}</span>
       <span class="card-cta" aria-hidden="true">Read review &rarr;</span>
     </div>
   </div>

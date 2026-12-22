@@ -114,7 +114,7 @@ ogType: article
           <div class="cta-panel">
             <div>
               <h2>Check the current price on the {{ review.product }}</h2>
-              <p>{% if review.price %}From {{ review.price }} at the time of writing. Prices change often, so check the retailer for today's price.{% else %}Check the retailer for today's price.{% endif %}</p>
+              <p>{% if review.price %}{{ 'From' if review.isHosting else 'List price' }} {{ review.price }} as of {{ site.pricesChecked }}. {{ 'Prices change often' if review.isHosting else 'Retailers often sell it for less' }}, so check today's price before you buy.{% else %}Check the retailer for today's price.{% endif %}</p>
             </div>
             <a href="{{ affiliateUrl }}" target="_blank" rel="noopener sponsored" class="btn btn-primary btn-lg">{{ ctaText }}</a>
           </div>
@@ -142,7 +142,7 @@ ogType: article
               {%- if review.original_price %}<span class="buy-strike">{{ review.original_price }}</span>{% endif -%}
               {{ review.price or 'See retailer' }}
             </div>
-            <p class="buy-note">Price at time of writing; check the retailer for today's price.</p>
+            <p class="buy-note">{{ "Intro price" if review.isHosting else "List price" }} as of {{ site.pricesChecked }}; check the {{ "provider" if review.isHosting else "retailer" }} for today's price.</p>
 
             {%- if review.coupon_code and review.coupon_code | trim %}
             <div class="coupon">

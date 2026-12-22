@@ -34,8 +34,8 @@ collections:
         ], default: "laptops" }
       - { label: "Rating Score (out of 10)", name: "score", widget: "string", default: "9.5" }
       - { label: "Award / Highlight Badge", name: "badge", widget: "string", required: false, default: "Editor's Choice", hint: "e.g. #1 Editor's Choice, Top Creator Pick, Best Value" }
-      - { label: "Current / Promo Price", name: "price", widget: "string", hint: "e.g. $2.99/mo or $1,499.00" }
-      - { label: "Original Strikethrough Price (Optional)", name: "original_price", widget: "string", required: false, hint: "e.g. $1,599.00 list price. For hosting, put the renewal price in the summary instead of using a strikethrough." }
+      - { label: "Current / Promo Price", name: "price", widget: "string", hint: "Gadgets: the manufacturer's list price, e.g. $1,999.00. Hosting: the intro price, e.g. $2.99/mo (intro). Update pricesChecked in src/_data/site.js when you re-check prices." }
+      - { label: "Original Strikethrough Price (Optional)", name: "original_price", widget: "string", required: false, hint: "Usually leave blank. Only use it for a discount the retailer is showing right now, and remove it when the sale ends. For hosting, put the renewal price in the summary instead." }
       - { label: "Affiliate Link (Target URL)", name: "affiliate_url", widget: "string", required: false, hint: "Your affiliate tracking link for the buy button. Leave blank to use the link for this review in src/_data/affiliateLinks.js." }
       - { label: "CTA Button Text (Optional)", name: "cta_text", widget: "string", required: false, default: "Check price at retailer" }
       - { label: "Coupon Code (Optional)", name: "coupon_code", widget: "string", required: false, hint: "Only enter a code the vendor actually issued and that works at checkout. Leave blank otherwise." }

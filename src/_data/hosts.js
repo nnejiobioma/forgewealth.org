@@ -50,8 +50,8 @@ module.exports = [
     sites: 'Isolated container per site',
     storage: '10GB SSD',
     perks: 'Cloudflare integration, free migrations, APM',
-    price: '$30.00',
-    priceNote: 'Monthly billing',
+    price: '$35.00',
+    priceNote: 'Billed monthly; about $30/mo billed yearly',
     url: links.kinsta,
     review: ''
   },
@@ -67,7 +67,7 @@ module.exports = [
     storage: '10GB – 40GB NVMe',
     perks: 'Free domain (1st year), free SSL, CDN',
     price: '$2.95',
-    priceNote: 'Renews at $11.99/mo',
+    priceNote: 'On a 36-month term; renews at $11.99/mo',
     url: links.bluehost,
     review: ''
   }
