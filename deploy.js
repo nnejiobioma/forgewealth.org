@@ -187,20 +187,28 @@ async function deploy() {
 
   const filesToUpload = getFiles(BUILD_DIR);
 
+  const NETWORK_CODES = new Set(['ETIMEDOUT', 'ECONNRESET', 'ECONNREFUSED', 'EHOSTUNREACH', 'ENETUNREACH', 'EAI_AGAIN']);
   const failed = [];
+  let uploaded = 0;
   for (const f of filesToUpload) {
+    // If nothing has uploaded and the first files all hit network errors, the upload server is
+    // unreachable from here: stop now instead of timing out on every remaining file.
+    if (uploaded === 0 && failed.length >= 3 && failed.every((x) => NETWORK_CODES.has(x.code))) {
+      throw new Error(`Upload server unreachable (${failed.map((x) => x.code).join(', ')}); stopped after ${failed.length} files.`);
+    }
     process.stdout.write(`Uploading ${f.rel}... `);
     try {
       await uploadWithRetry(creds, f);
+      uploaded++;
       console.log('✓ Success');
     } catch (err) {
       console.log(`✗ Error: ${describeError(err)}`);
-      failed.push(`${f.rel} (${describeError(err)})`);
+      failed.push({ rel: f.rel, code: err.code || '', text: describeError(err) });
     }
   }
 
   if (failed.length) {
-    throw new Error(`${failed.length} of ${filesToUpload.length} files failed to upload: ${failed.join(', ')}`);
+    throw new Error(`${failed.length} of ${filesToUpload.length} files failed to upload: ${failed.map((x) => `${x.rel} (${x.text})`).join(', ')}`);
   }
 
   console.log(`\n🎉 Deployment Complete! ${filesToUpload.length} files uploaded to Hostinger for ${DOMAIN}`);
@@ -211,7 +219,10 @@ deploy().catch(err => {
   // In GitHub Actions, also surface the error as an annotation on the run summary
   if (process.env.GITHUB_ACTIONS) {
     const msg = String(describeError(err)).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
-    console.log(`::error title=Deploy failed::${msg}`);
+    // The workflow retries the upload; earlier attempts are warnings, only the last one is an error
+    const attempt = Number(process.env.DEPLOY_ATTEMPT || 0);
+    const final = !attempt || attempt >= Number(process.env.DEPLOY_ATTEMPTS || 1);
+    console.log(`::${final ? 'error' : 'warning'} title=Deploy failed${attempt ? ` (attempt ${attempt})` : ''}::${msg}`);
   }
   process.exitCode = 1;
 });
