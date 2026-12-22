@@ -3,6 +3,7 @@
  * The file name is the slug, so content/reviews/foo.json is published at /reviews/foo/.
  */
 const fs = require('fs');
+const affiliateLinks = require('./affiliateLinks.js');
 const path = require('path');
 
 const REVIEWS_DIR = path.join(__dirname, '..', '..', 'content', 'reviews');
@@ -41,6 +42,8 @@ module.exports = function () {
         categoryShort: CATEGORY_SHORT[category] || category,
         // Product name for schema, sidebar and CTA; falls back to the headline before any colon
         product: data.product || (data.title || slug).split(':')[0].trim(),
+        // CMS link if set, otherwise the one in affiliateLinks.js
+        affiliate_url: (data.affiliate_url || '').trim() || affiliateLinks[slug] || '',
         score: data.score || '',
         pros: Array.isArray(data.pros) ? data.pros : [],
         cons: Array.isArray(data.cons) ? data.cons : [],

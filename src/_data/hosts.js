@@ -2,7 +2,10 @@
  * Web hosting providers shown in the comparison tables (homepage and /hosting.html).
  * Prices change often: check each provider's pricing page before updating.
  * `review` links to a full review page when one exists.
+ * Visit links come from affiliateLinks.js.
  */
+const links = require('./affiliateLinks.js');
+
 module.exports = [
   {
     id: 'siteground',
@@ -17,7 +20,7 @@ module.exports = [
     perks: 'Free SSL, daily backups, CDN, email',
     price: '$2.99',
     priceNote: 'Renews at $17.99/mo',
-    url: 'https://www.siteground.com',
+    url: links['siteground-cloud'],
     review: '/reviews/siteground-cloud/'
   },
   {
@@ -33,7 +36,7 @@ module.exports = [
     perks: 'Dedicated IP, staging, object caching',
     price: '$14.00',
     priceNote: 'Pay monthly, no lock-in',
-    url: 'https://www.cloudways.com',
+    url: links['cloudways-managed'],
     review: '/reviews/cloudways-managed/'
   },
   {
@@ -49,7 +52,7 @@ module.exports = [
     perks: 'Cloudflare integration, free migrations, APM',
     price: '$30.00',
     priceNote: 'Monthly billing',
-    url: 'https://kinsta.com',
+    url: links.kinsta,
     review: ''
   },
   {
@@ -65,7 +68,7 @@ module.exports = [
     perks: 'Free domain (1st year), free SSL, CDN',
     price: '$2.95',
     priceNote: 'Renews at $11.99/mo',
-    url: 'https://www.bluehost.com',
+    url: links.bluehost,
     review: ''
   }
 ];

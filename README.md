@@ -72,6 +72,12 @@ Create a post in Decap CMS (`/admin`) or add a JSON file to `content/reviews/`. 
 
 Publishing a review commits it to `main`, which triggers the auto-deploy; it is live a few minutes later.
 
+## Affiliate Links
+
+Every "Check price" and "Visit" button gets its link from `src/_data/affiliateLinks.js`, keyed by review slug (or host id for hosts without a review). They are currently **placeholders**: plain links to each product or provider, with no tracking. When you join a program, paste your tracking link over the placeholder and push.
+
+A link entered in a review's "Affiliate Link" field in the CMS overrides the file.
+
 ## Deploying
 
 **Automatic:** every push to `main` (including reviews published in Decap CMS) runs the **Build & Deploy to Hostinger** GitHub Action (`.github/workflows/deploy.yml`), which builds the site and uploads `_site/`. Pushes that only change Markdown files or dev scripts are skipped. You can also start a deploy from the repository's **Actions** tab with **Run workflow**.
